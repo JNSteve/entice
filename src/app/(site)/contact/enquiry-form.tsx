@@ -110,8 +110,8 @@ export function EnquiryForm({ phone }: { phone: string | null }) {
         </h2>
         <p className="leading-relaxed text-muted-foreground">
           {state.number
-            ? `Your reference is ${state.number}. We will be in touch, usually within one business day.`
-            : 'We will be in touch, usually within one business day.'}
+            ? `Your reference is ${state.number}. We will be in touch soon.`
+            : 'We will be in touch soon.'}
         </p>
         {phone && (
           <p className="leading-relaxed text-muted-foreground">
