@@ -110,6 +110,8 @@ export function SiteFooter() {
           <Link
             href="/login"
             rel="nofollow"
+            // Almost no visitor uses this; do not prefetch it on every page.
+            prefetch={false}
             className="text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
           >
             Staff login
