@@ -1,0 +1,102 @@
+import { claim, type Claim } from './claims'
+
+export type Director = { name: string; title: string; bio: string }
+export type Credential = { label: string; detail: string }
+
+export const about: {
+  intro: string[]
+  reasons: { title: string; body: string }[]
+  howWeWork: { title: string; body: string }[]
+  directors: Claim<Director>[]
+  credentials: Claim<Credential>[]
+} = {
+  intro: [
+    'Entice Civil & Remediation, ECR for short, is a head contractor for the jobs that start with a hazard: asbestos in a ceiling, contaminated ground, a building that has to come down before another can go up.',
+    'We work for insurers and loss adjusters, builders, property managers, schools, clubs and government. A lot of that work happens in buildings that stay open, so planning, isolation and communication matter as much as the removal itself.',
+    'ECR works under both Queensland and NSW work health and safety law and runs one management system across both.',
+  ],
+
+  // The three reasons on the home page.
+  reasons: [
+    {
+      title: 'Directors on the job',
+      body: 'ECR is run by its working directors. The person who prices your job helps plan it and answers the phone while it runs.',
+    },
+    {
+      title: 'Used to occupied buildings',
+      body: 'Clubs, schools, shops and homes often stay open around us. We stage the work, seal the work area and keep the people who use the building informed.',
+    },
+    {
+      title: 'Records you can hand on',
+      body: 'Every job leaves a record: the plan, the monitoring results, the clearance certificate and the waste dockets. Clients get a secure link to the documents for each property.',
+    },
+  ],
+
+  howWeWork: [
+    {
+      title: 'Plan first',
+      body: 'High-risk work starts with a written safe work method statement and, for asbestos, a removal control plan. The crew signs on to it before the first tool comes out.',
+    },
+    {
+      title: 'A pre-start every shift',
+      body: 'Each day on site opens with a pre-start meeting covering the day’s tasks, the hazards and the controls.',
+    },
+    {
+      title: 'Independent clearance',
+      body: 'An asbestos work area is not handed back until an independent assessor has inspected it and issued a clearance certificate. Air monitoring runs wherever the regulations or the job call for it.',
+    },
+    {
+      title: 'Waste tracked to the gate',
+      body: 'Asbestos and regulated waste goes to a licensed facility. We keep the dockets and give you copies.',
+    },
+  ],
+
+  // Named people: shown only once the owner confirms each entry.
+  directors: [
+    claim({
+      name: 'Nick',
+      title: 'Director, Compliance and Technical',
+      bio: 'Licensed Asbestos Assessor. Looks after planning, approvals and the management system.',
+    }),
+    claim({
+      name: 'Jake',
+      title: 'Director, Site Delivery',
+      bio: 'Licensed builder and electrician. Runs the work on site.',
+    }),
+    claim({
+      name: 'Edward',
+      title: 'Director, Operations',
+      bio: 'Plant, logistics and scheduling.',
+    }),
+  ],
+
+  // Licences, insurances and certification. The details are prompts for the
+  // owner: replace each with the real class, number, state or amount, then
+  // confirm it. None of these render in production as they stand.
+  credentials: [
+    claim({
+      label: 'Asbestos removal licence',
+      detail: 'Class, licence number and state to be supplied',
+    }),
+    claim({
+      label: 'Demolition licence',
+      detail: 'Licence number and state to be supplied',
+    }),
+    claim({
+      label: 'Contractor licence',
+      detail: 'QBCC and NSW licence numbers to be supplied',
+    }),
+    claim({
+      label: 'Public liability insurance',
+      detail: 'Cover amount to be supplied',
+    }),
+    claim({
+      label: 'Workers compensation',
+      detail: 'Queensland and NSW policies to be confirmed',
+    }),
+    claim({
+      label: 'Management system',
+      detail: 'Certification status and standards to be supplied',
+    }),
+  ],
+}
