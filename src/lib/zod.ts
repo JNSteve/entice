@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { RATE_KIND_KEY_RE } from '@/lib/rate-kinds'
 import { PROPERTY_COMPLIANCE_KINDS } from '@/lib/portal'
 import { REQUEST_STATUSES } from '@/lib/portal-interactions'
+import { ENQUIRY_SERVICES, ENQUIRY_STATUSES } from '@/lib/enquiries'
 import {
   BUDF_UNITS,
   DG_PACKING_GROUPS,
@@ -3530,3 +3531,71 @@ export const lotRaiseNcrSchema = z.object({
 })
 
 export type LotRaiseNcrInput = z.infer<typeof lotRaiseNcrSchema>
+
+// ─── Website enquiries (public contact form + office register) ──────────────
+// Lengths mirror the CHECKs on website_enquiries and the re-validation inside
+// submit_website_enquiry() (migration 0082).
+
+const enquiryText = (max: number) =>
+  z
+    .string()
+    .max(max, `Keep this under ${max} characters`)
+    .nullish()
+    .transform((v) => (v == null || v.trim() === '' ? null : v.trim()))
+
+/** The public enquiry form. At least one way to reply is required. */
+export const enquirySubmitSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Your name is required')
+      .max(120, 'Keep your name under 120 characters'),
+    company: enquiryText(160),
+    phone: enquiryText(40),
+    email: enquiryText(200).refine(
+      (v) => v === null || z.email().safeParse(v).success,
+      'That email address does not look right'
+    ),
+    service: z.enum(ENQUIRY_SERVICES).default('other'),
+    location: enquiryText(160),
+    message: z
+      .string()
+      .trim()
+      .min(1, 'Tell us a little about the job')
+      .max(4000, 'Keep the message under 4000 characters'),
+  })
+  .refine((v) => v.phone !== null || v.email !== null, {
+    message: 'Give us a phone number or an email so we can reply',
+    path: ['phone'],
+  })
+
+export type EnquirySubmitInput = z.infer<typeof enquirySubmitSchema>
+
+export const enquiryStatusSchema = z.object({
+  status: z.enum(ENQUIRY_STATUSES),
+})
+
+export const enquiryNoteSchema = z.object({
+  office_note: z
+    .string()
+    .max(2000, 'Keep the note under 2000 characters')
+    .transform((v) => (v.trim() === '' ? null : v.trim())),
+})
+
+/** "Create quote" from an enquiry: against an existing client or a new one. */
+export const enquiryQuoteSchema = z.discriminatedUnion('mode', [
+  z.object({
+    mode: z.literal('existing'),
+    title: z.string().trim().min(1, 'Title is required'),
+    client_id: z.uuid('Pick a client'),
+  }),
+  z.object({
+    mode: z.literal('new'),
+    title: z.string().trim().min(1, 'Title is required'),
+    client_name: z.string().trim().min(1, 'Client name is required'),
+    client_type: z.enum(CLIENT_TYPES),
+  }),
+])
+
+export type EnquiryQuoteInput = z.infer<typeof enquiryQuoteSchema>
