@@ -10,18 +10,21 @@ import type { MetadataRoute } from 'next'
  * zone so no crop clips it. The iOS home-screen icon is separate again — it
  * comes from src/app/apple-icon.png via Next's file convention.
  *
- * start_url is '/' — the role router: office/admin installs land on the
- * dashboard, field-role users are bounced to /field by requireRole. One
- * install works for every role. (iOS caches start_url at install time, so
- * anyone who installed while this pointed at /field keeps that until they
- * delete and re-add the icon — same destination for crew either way.)
+ * start_url is '/login'. The root is shared with the public website, so a
+ * signed-out install opening '/' would land on the public home page. '/login'
+ * works for everyone: signed out it is the sign-in form; signed in, the proxy
+ * forwards it to '/', where office/admin get the dashboard and field-role
+ * users are bounced to /field by requireRole. (iOS caches start_url at
+ * install time, so older installs still open '/' or '/field'. For those, the
+ * public home redirects an installed app to /login — see
+ * src/components/site/standalone-redirect.tsx.)
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Entice',
     short_name: 'Entice',
     description: 'Civil & remediation operations platform',
-    start_url: '/',
+    start_url: '/login',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',

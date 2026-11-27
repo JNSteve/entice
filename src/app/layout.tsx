@@ -10,6 +10,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Entice",
   description: "Civil & remediation operations platform",
+  // Private by default: staff, crew and client-link pages must never be
+  // indexed. The public website's layout (src/app/(site)/layout.tsx)
+  // overrides this for its own pages.
+  robots: { index: false, follow: false },
   appleWebApp: {
     title: "Entice",
     // NOT "black-translucent": that runs the web view up under the status bar,

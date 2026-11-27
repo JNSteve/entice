@@ -1,5 +1,10 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import {
+  hasAuthCookie,
+  signedOutDestination,
+  skipSessionCheck,
+} from '@/lib/site-routing'
 
 /**
  * Supabase session refresh (the @supabase/ssr `updateSession` pattern),
@@ -7,8 +12,25 @@ import { NextResponse, type NextRequest } from 'next/server'
  *
  * Refreshes auth token cookies on every matched request and redirects
  * unauthenticated users to /login.
+ *
+ * The root is shared with the public website: anyone without a valid session
+ * is shown the public home (the /home route) at `/`, and signed-in staff get
+ * the dashboard there as before. The rules live in src/lib/site-routing.ts.
  */
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  // An ordinary visitor or crawler at the root, with no session cookie at
+  // all: serve the public home straight away, with no call to Supabase.
+  if (
+    skipSessionCheck(
+      pathname,
+      hasAuthCookie(request.cookies.getAll().map((c) => c.name))
+    )
+  ) {
+    return NextResponse.rewrite(new URL('/home', request.url))
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -66,15 +88,25 @@ export async function proxy(request: NextRequest) {
     return res
   }
 
-  if (!user && !request.nextUrl.pathname.startsWith('/login')) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/login'
-    url.search = ''
-    return clearStale(NextResponse.redirect(url))
+  if (!user) {
+    const destination = signedOutDestination(pathname)
+    if (destination.kind === 'rewrite') {
+      // A dead or expired session at the root: show the public home rather
+      // than the sign-in page.
+      return clearStale(
+        NextResponse.rewrite(new URL(destination.path, request.url))
+      )
+    }
+    if (destination.kind === 'redirect') {
+      const url = request.nextUrl.clone()
+      url.pathname = destination.path
+      url.search = ''
+      return clearStale(NextResponse.redirect(url))
+    }
   }
 
   // Redirect authenticated users away from /login
-  if (user && request.nextUrl.pathname.startsWith('/login')) {
+  if (user && pathname.startsWith('/login')) {
     const url = request.nextUrl.clone()
     url.pathname = '/'
     url.search = ''
@@ -96,6 +128,11 @@ export const config = {
      *   transporter and receiver halves of a regulated waste movement.
      *   Excluding them here also skips the proxy for their Server Function
      *   POSTs / file routes, which use the anon-granted RPCs.
+     * - the public website pages (home, services, about, our-work, contact,
+     *   privacy), as whole path segments. They are static and need no
+     *   session, so they skip the proxy and its Supabase call entirely. The
+     *   list mirrors PUBLIC_SEGMENTS in src/lib/site-routing.ts (the matcher
+     *   must be a literal, so it cannot import it; a test keeps them in step).
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico and common static assets
@@ -109,6 +146,9 @@ export const config = {
     // discovery (RFC 8414 / RFC 9728) is fetched unauthenticated before a
     // connector can start its flow, so proxying it 307s to /login and
     // connector setup fails with a confusing error.
-    '/((?!api|sign/|submit/|portal/|haul/|receive/|\\.well-known/|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|txt|map|webmanifest)$).*)',
+    //
+    // NOTE: .xml MUST stay in the extension list for /sitemap.xml, which
+    // search engines fetch with no session.
+    '/((?!api|sign/|submit/|portal/|haul/|receive/|\\.well-known/|(?:home|services|about|our-work|contact|privacy)(?:/|$)|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|txt|xml|map|webmanifest)$).*)',
   ],
 }
