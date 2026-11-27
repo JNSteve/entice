@@ -58,6 +58,27 @@ describe('proxy decisions', () => {
     expect(signedOutDestination('/quotes/123')).toEqual({ kind: 'redirect', path: '/login' })
     expect(signedOutDestination('/login')).toEqual({ kind: 'continue' })
   })
+
+  it('redirects every reserved address except the sign-in page itself', () => {
+    for (const s of RESERVED_SEGMENTS) {
+      if (s === 'login') continue
+      expect(signedOutDestination(`/${s}`), s).toEqual({ kind: 'redirect', path: '/login' })
+      expect(signedOutDestination(`/${s}/deeper/path`), s).toEqual({
+        kind: 'redirect',
+        path: '/login',
+      })
+    }
+  })
+
+  it('lets an unknown address through to the public not-found page', () => {
+    // Old links from the previous site, typos: a 404, never the staff sign-in.
+    for (const p of ['/asbestos-removal', '/about-us', '/contact-us/thanks', '/icon']) {
+      expect(signedOutDestination(p), p).toEqual({ kind: 'continue' })
+    }
+    // A reserved name is matched as a whole segment, not as a prefix.
+    expect(signedOutDestination('/quotes-archive')).toEqual({ kind: 'continue' })
+    expect(signedOutDestination('/loginx')).toEqual({ kind: 'continue' })
+  })
 })
 
 describe('proxy matcher', () => {

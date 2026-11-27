@@ -64,9 +64,25 @@ export type SignedOutDestination =
   | { kind: 'redirect'; path: '/login' }
   | { kind: 'continue' }
 
-/** Where a request with no valid session goes. */
+/**
+ * Where a request with no valid session goes.
+ *
+ * - The root shows the public home.
+ * - A staff, crew or token address goes to the sign-in page.
+ * - Anything else is an address that does not exist (an old link from the
+ *   previous ecr.com.au site, a typo). It continues, so Next answers with the
+ *   public "page not found" (src/app/not-found.tsx) and a real 404, instead
+ *   of dropping a member of the public on the staff sign-in form. This is
+ *   safe because every routable top-level folder is either public or
+ *   reserved (the test enforces it), so nothing private lives outside the
+ *   reserved names, and every staff page checks the session itself anyway.
+ */
 export function signedOutDestination(pathname: string): SignedOutDestination {
   if (pathname === '/') return { kind: 'rewrite', path: '/home' }
-  if (pathname.startsWith('/login')) return { kind: 'continue' }
-  return { kind: 'redirect', path: '/login' }
+  const first = pathname.split('/')[1] ?? ''
+  if (first === 'login') return { kind: 'continue' }
+  if ((RESERVED_SEGMENTS as readonly string[]).includes(first)) {
+    return { kind: 'redirect', path: '/login' }
+  }
+  return { kind: 'continue' }
 }
