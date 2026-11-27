@@ -268,8 +268,8 @@ no insert policy for any role. The only way in is
 - refuses when more than 5 enquiries share the `source_hash` in the last hour;
 - refuses when more than 30 enquiries were received in the last 24 hours;
 - allocates the number and inserts the row;
-- returns only the enquiry number, or a reason code (`rate_limited`,
-  `invalid`). It never returns stored data.
+- returns only the new enquiry's number and id, or a reason code
+  (`rate_limited`, `invalid`). It never returns stored data.
 
 The anon key is public, so a determined sender can call the function directly
 with a different `source_hash` each time. The 24-hour cap is the real limit;
@@ -327,8 +327,8 @@ New and Contacted enquiries.
 | `src/app/(site)/home/page.tsx` | Home (shown at `/`) |
 | `src/app/(site)/{services,about,our-work,contact,privacy}/page.tsx` | The other pages |
 | `src/app/(site)/contact/{enquiry-form.tsx,actions.ts}` | Form and its server action |
-| `src/app/(site)/_components/` | Header, footer, photo slot, claim wrapper, section building blocks |
-| `src/content/site/` | `company.ts`, `services.ts`, `about.ts`, `work.ts`, `claims.ts` |
+| `src/components/site/` | Header, footer, photo slot, claim tag, section building blocks |
+| `src/content/site/` | `company.ts`, `services.ts`, `about.ts`, `work.ts`, `nav.ts`, `claims.ts` |
 | `src/lib/site-routing.ts` | Root decision and reserved-name list |
 | `src/lib/enquiries.ts` | Status rules, labels, zod schema helpers |
 | `src/app/(office)/enquiries/` | List page, register component, actions |
@@ -339,7 +339,7 @@ New and Contacted enquiries.
 Changed files: `src/proxy.ts`, `src/app/layout.tsx` (default `noindex`),
 `src/app/manifest.ts` (`start_url`), `src/app/(office)/office-shell.tsx` (menu
 item), `src/app/(office)/page.tsx` and `dashboard-cards.tsx` (card),
-`src/lib/notify.ts` (alert), `src/lib/numbering.ts` and `src/lib/zod.ts`.
+`src/lib/notify.ts` (alert) and `src/lib/zod.ts`.
 
 Migration numbers 0080 and 0081 belong to branches that are built but not yet
 merged, so this one is 0082.
