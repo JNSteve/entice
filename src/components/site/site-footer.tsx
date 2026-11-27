@@ -1,0 +1,121 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { company } from '@/content/site/company'
+import { services } from '@/content/site/services'
+import { about } from '@/content/site/about'
+import { navLinks } from '@/content/site/nav'
+import { shown, visible } from '@/content/site/claims'
+import { ClaimTag } from './claim-tag'
+
+const linkClass =
+  'text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]'
+
+function Heading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9a868]">
+      {children}
+    </h2>
+  )
+}
+
+export function SiteFooter() {
+  const phone = shown(company.phone)
+  const email = shown(company.email)
+  const abn = shown(company.abn)
+  const legalName = shown(company.legalName)
+  const credentials = visible(about.credentials)
+
+  return (
+    <footer className="bg-[#101830] pb-[env(safe-area-inset-bottom)] text-white">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="flex flex-col gap-4">
+          <Image
+            src="/site/logo.png"
+            alt="Entice Civil & Remediation"
+            width={814}
+            height={289}
+            sizes="180px"
+            className="h-14 w-auto self-start"
+          />
+          <p className="max-w-xs text-sm leading-relaxed text-white/70">
+            {`Asbestos removal, demolition, contaminated land remediation and civil works across ${company.serviceArea}.`}
+          </p>
+        </div>
+
+        <nav aria-label="Services" className="flex flex-col gap-3">
+          <Heading>Services</Heading>
+          {services.map((s) => (
+            <Link key={s.slug} href={`/services#${s.slug}`} className={linkClass}>
+              {s.name}
+            </Link>
+          ))}
+        </nav>
+
+        <nav aria-label="Company" className="flex flex-col gap-3">
+          <Heading>Company</Heading>
+          {navLinks().map((l) => (
+            <Link key={l.href} href={l.href} className={linkClass}>
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/privacy" className={linkClass}>
+            Privacy
+          </Link>
+        </nav>
+
+        <div className="flex flex-col gap-3">
+          <Heading>Contact</Heading>
+          {phone && (
+            <a href={`tel:${phone.tel}`} className={linkClass}>
+              {phone.display} <ClaimTag confirmed={company.phone.confirmed} />
+            </a>
+          )}
+          {email && (
+            <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
+              {email} <ClaimTag confirmed={company.email.confirmed} />
+            </a>
+          )}
+          <Link href="/contact" className={linkClass}>
+            Send an enquiry
+          </Link>
+          <p className="text-sm text-white/70">{company.serviceArea}</p>
+        </div>
+      </div>
+
+      {credentials.length > 0 && (
+        <div className="border-t border-white/10">
+          <ul className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-xs text-white/60 sm:px-8">
+            {credentials.map((c) => (
+              <li key={c.value.label} className="flex items-center gap-2">
+                <span>{`${c.value.label}: ${c.value.detail}`}</span>
+                <ClaimTag confirmed={c.confirmed} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{`© ${new Date().getFullYear()} ${legalName ?? company.name}`}</span>
+            {abn && (
+              <span className="flex items-center gap-2">
+                <span aria-hidden>·</span>
+                <span>{`ABN ${abn}`}</span>
+                <ClaimTag confirmed={company.abn.confirmed} />
+              </span>
+            )}
+          </p>
+          <Link
+            href="/login"
+            rel="nofollow"
+            className="text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
+          >
+            Staff login
+          </Link>
+        </div>
+      </div>
+    </footer>
+  )
+}
