@@ -44,3 +44,7 @@ next-env.d.ts
 
 # Temporary git worktrees
 .worktrees/
+
+# Public website: owner-supplied photo originals (may carry GPS metadata).
+# scripts/site-photos.mjs writes stripped web copies to public/site/photos/.
+site-photos/inbox/
