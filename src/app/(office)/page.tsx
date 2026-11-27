@@ -24,6 +24,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { docTotals, lineTotal, round2 } from '@/lib/money'
 import { permitUsage, type WasteUnit } from '@/lib/env'
 import { IMS_HIDDEN } from '@/lib/ims-scope'
+import type { EnquiryService } from '@/lib/enquiries'
 import { fetchAll } from '@/lib/pnl-queries'
 import {
   filingDueDate,
@@ -58,6 +59,8 @@ import {
   TimeBarCard,
   TodayOnSiteCard,
   UnpaidInvoicesCard,
+  WebsiteEnquiriesCard,
+  type WebsiteEnquiryRow,
   type ActiveWorkData,
   type ClaimsDueData,
   type ComplianceRow,
@@ -1428,6 +1431,36 @@ async function loadPrestartsToday(
   )
 }
 
+// ─── Website enquiries (new, from the public contact form) ───────────────────
+
+/** Short service names for the card; the register shows the full ones. */
+const ENQUIRY_SERVICE_SHORT: Record<EnquiryService, string> = {
+  asbestos: 'Asbestos',
+  demolition: 'Demolition',
+  civil: 'Civil',
+  contaminated_land: 'Contaminated land',
+  hazmat: 'Hazmat',
+  other: 'Other',
+}
+
+async function loadWebsiteEnquiries(supabase: Db): Promise<WebsiteEnquiryRow[]> {
+  const { data, error } = await supabase
+    .from('website_enquiries')
+    .select('id, number, name, service, created_at')
+    .eq('status', 'new')
+    .order('created_at', { ascending: false })
+    .limit(50)
+  // Surface as "Couldn't load this card" rather than a false "none".
+  if (error) throw new Error(error.message)
+  return (data ?? []).map((e) => ({
+    id: e.id as string,
+    number: e.number as string,
+    name: e.name as string,
+    service: ENQUIRY_SERVICE_SHORT[e.service as EnquiryService] ?? 'Other',
+    createdAt: e.created_at as string,
+  }))
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function DashboardPage() {
@@ -1463,6 +1496,7 @@ export default async function DashboardPage() {
     systemHealth,
     portalActivity,
     portalEngagement,
+    websiteEnquiries,
     quality,
     margins,
   ] = await Promise.all([
@@ -1491,6 +1525,7 @@ export default async function DashboardPage() {
       : none,
     showMoney ? settle(() => loadPortalActivity(supabase, today)) : none,
     showMoney ? settle(() => loadPortalEngagement(supabase, todayAU())) : none,
+    showMoney ? settle(() => loadWebsiteEnquiries(supabase)) : none,
     // ITP lots sit outside the certified IMS (src/lib/ims-scope.ts) — not queried.
     IMS_HIDDEN.itpLots ? none : settle(() => loadQuality(supabase)),
     showMoney ? settle(() => loadPortfolioPnl(supabase)) : none,
@@ -1512,6 +1547,7 @@ export default async function DashboardPage() {
             <MarginsPanel data={margins ?? null} />
             <PortalActivityCard data={portalActivity ?? null} />
             <PortalEngagementCard data={portalEngagement ?? null} />
+            <WebsiteEnquiriesCard data={websiteEnquiries ?? null} />
             <ClaimsDueCard data={claimsDue ?? null} />
             <QuotesAwaitingCard data={quotesAwaiting ?? null} />
             <UnpaidInvoicesCard data={unpaidInvoices ?? null} />

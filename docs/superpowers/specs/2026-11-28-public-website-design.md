@@ -45,7 +45,7 @@ One database change: migration 0082 (one table, one public function).
 | Topic | Assumption |
 |---|---|
 | Services | Asbestos removal and remediation; demolition and strip-out; civil works; contaminated land remediation; hazardous materials. |
-| Service area | Northern NSW and the Gold Coast. |
+| Service area | South East Queensland and Northern NSW (Brisbane, Gold Coast, Tweed, Northern Rivers, Coffs Coast). Drafted from where the portal's jobs are; the first assumption, Northern NSW and the Gold Coast, left out the Brisbane work. Owner to correct. |
 | Look | The portal's navy `#162040`, gold `#c9a868`, off-white `#f4f4f2`, the existing logo, Geist type. |
 | Enquiry statuses | New, Contacted, Quoted, Closed, Spam. |
 | Who sees enquiries | Admin and office. Supervisors and field do not. |
@@ -167,7 +167,13 @@ shows it at `/` to visitors.
 3. **`.xml` joins the excluded extensions** so `/sitemap.xml` is not
    redirected to `/login`. `.txt` is already excluded, which covers
    `/robots.txt`.
-4. Everything else is unchanged: a signed-out request to a staff address still
+4. **Unknown addresses get a public 404.** A signed-out request to an address
+   that is neither public nor reserved (an old link from the previous site, a
+   typo) continues, and Next answers with `src/app/not-found.tsx`: the public
+   header and footer, a short message and links, and a real 404 status.
+   Before this change every such request was redirected to the staff sign-in
+   page.
+5. Everything else is unchanged: a signed-out request to a staff address still
    redirects to `/login`; a signed-in request to `/login` still redirects to
    `/`.
 
@@ -333,6 +339,7 @@ New and Contacted enquiries.
 | `src/lib/enquiries.ts` | Status rules, labels, zod schema helpers |
 | `src/app/(office)/enquiries/` | List page, register component, actions |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Search engine files |
+| `src/app/not-found.tsx` | Public "page not found" |
 | `scripts/site-photos.mjs` | Photo preparation |
 | `supabase/migrations/0082_website_enquiries.sql` | Table, policies, function, audit trigger |
 

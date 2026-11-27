@@ -133,3 +133,7 @@ revoke execute on function
 grant execute on function
   submit_website_enquiry(text, text, text, text, text, text, text, text)
   to anon, authenticated;
+
+insert into supabase_migrations.schema_migrations (version, name, statements) values
+  ('20261128090000', '0082_website_enquiries', array['see supabase/migrations/0082_website_enquiries.sql'])
+on conflict (version) do nothing;

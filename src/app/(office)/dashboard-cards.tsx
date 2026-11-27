@@ -11,6 +11,7 @@ import {
   HardHatIcon,
   HeartHandshakeIcon,
   LeafIcon,
+  MailIcon,
   MessagesSquareIcon,
   NotebookPenIcon,
   PiggyBankIcon,
@@ -79,6 +80,7 @@ const CARD_CHIP: Record<
   Environment: { icon: LeafIcon, tint: 'bg-green-100 dark:bg-green-950', fg: 'text-green-700 dark:text-green-300' },
   'System health': { icon: ServerIcon, tint: 'bg-primary/10', fg: 'text-primary' },
   'Client portal': { icon: MessagesSquareIcon, tint: 'bg-primary/10', fg: 'text-primary' },
+  'Website enquiries': { icon: MailIcon, tint: 'bg-primary/10', fg: 'text-primary' },
   'Quality (ITP / lots)': { icon: ClipboardCheckIcon, tint: 'bg-blue-100 dark:bg-blue-950', fg: 'text-blue-700 dark:text-blue-300' },
 }
 
@@ -185,6 +187,55 @@ export function PortalEngagementCard({
               >
                 {row.daysSince === null ? 'never viewed' : `${row.daysSince}d quiet`}
                 {row.overdueItems > 0 ? ` · ${row.overdueItems} overdue` : ''}
+              </span>
+            </div>
+          ))}
+          <MoreNote total={data.length} />
+        </>
+      )}
+    </DashboardCard>
+  )
+}
+
+// ─── Website enquiries (public contact form) ─────────────────────────────────
+
+export type WebsiteEnquiryRow = {
+  id: string
+  number: string
+  name: string
+  /** Display label for the service asked about. */
+  service: string
+  /** ISO timestamp. */
+  createdAt: string
+}
+
+/** New enquiries from the public website's contact form, newest first. */
+export function WebsiteEnquiriesCard({
+  data,
+}: {
+  data: WebsiteEnquiryRow[] | null
+}) {
+  return (
+    <DashboardCard title="Website enquiries" href="/enquiries">
+      {data === null ? (
+        <LoadError />
+      ) : data.length === 0 ? (
+        <Muted>No new enquiries.</Muted>
+      ) : (
+        <>
+          <p className="text-sm font-medium text-blue-700 dark:text-blue-300">
+            {`${data.length} new ${data.length === 1 ? 'enquiry' : 'enquiries'} to answer`}
+          </p>
+          {data.slice(0, MAX_ROWS).map((row) => (
+            <div
+              key={row.id}
+              className="flex items-center justify-between gap-2 text-sm"
+            >
+              <Link href="/enquiries" className="min-w-0 truncate hover:underline">
+                {`${row.number} · ${row.name}`}
+              </Link>
+              <span className="shrink-0 text-xs text-muted-foreground">
+                {`${row.service} · ${fmtDate(row.createdAt)}`}
               </span>
             </div>
           ))}
