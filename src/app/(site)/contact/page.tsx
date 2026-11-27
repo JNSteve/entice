@@ -4,6 +4,7 @@ import { company } from '@/content/site/company'
 import { shown } from '@/content/site/claims'
 import { PageIntro, Section } from '@/components/site/blocks'
 import { ClaimTag } from '@/components/site/claim-tag'
+import { EnquiryForm } from './enquiry-form'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -51,7 +52,7 @@ export default function ContactPage() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-          <div id="enquiry">{/* Enquiry form: Task 5 */}</div>
+          <EnquiryForm phone={phone?.display ?? null} />
 
           <aside className="flex flex-col gap-8">
             <dl className="flex flex-col gap-6">

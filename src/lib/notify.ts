@@ -17,8 +17,9 @@
 // Every send lands in email_log via src/lib/email.ts (sent|failed|skipped).
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient, createClient } from '@/lib/supabase/server'
 import { createPublicClient } from '@/lib/supabase/public'
+import { ENQUIRY_SERVICE_LABELS, type EnquiryService } from '@/lib/enquiries'
 import {
   alreadySentToday,
   renderEmail,
@@ -180,6 +181,72 @@ export async function notifyOfficeNewRequest(input: {
     })
   } catch (err) {
     console.error('[notify] office new-request alert failed:', err)
+  }
+}
+
+/**
+ * Office alert: someone sent an enquiry through the public website's contact
+ * form. Runs after the anonymous form action, where there is no session and
+ * no portal token to resolve the company's details with, so it reads Settings
+ * through the service role. Where that key is absent (local development) the
+ * alert is skipped; the enquiry itself is already saved either way.
+ */
+export async function notifyOfficeNewEnquiry(input: {
+  id: string
+  number: string
+  name: string
+  company: string | null
+  service: string
+  location: string | null
+  message: string
+}): Promise<void> {
+  try {
+    let admin: SupabaseClient
+    try {
+      admin = createAdminClient()
+    } catch {
+      console.warn(
+        `[notify] ${input.number}: no service role key, office enquiry alert skipped`
+      )
+      return
+    }
+    const { data: settings } = await admin
+      .from('settings')
+      .select('company_name, email')
+      .eq('id', 1)
+      .single()
+
+    const base = appBaseUrl()
+    await sendEmail({
+      to: (settings?.email as string | null) ?? null,
+      subject: `${input.number}: new website enquiry from ${input.name}`,
+      template: 'office_new_enquiry',
+      entityKind: 'website_enquiry',
+      entityId: input.id,
+      html: renderEmail({
+        companyName: (settings?.company_name as string | null) ?? 'Entice',
+        heading: 'New website enquiry',
+        intro: 'Someone sent an enquiry through the contact form on the website.',
+        rows: [
+          { label: 'Enquiry', value: input.number },
+          {
+            label: 'From',
+            value: input.company ? `${input.name}, ${input.company}` : input.name,
+          },
+          {
+            label: 'Service',
+            value:
+              ENQUIRY_SERVICE_LABELS[input.service as EnquiryService] ??
+              input.service,
+          },
+          { label: 'Site', value: input.location ?? 'Not given' },
+        ],
+        quote: preview(input.message),
+        cta: base ? { label: 'Open enquiries', url: `${base}/enquiries` } : null,
+      }),
+    })
+  } catch (err) {
+    console.error('[notify] office new-enquiry alert failed:', err)
   }
 }
 
