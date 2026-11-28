@@ -79,6 +79,56 @@ The address `/projects` is already the staff projects list, which is why the
 public page is `/our-work`. Public page names must never collide with a staff
 address; the reserved names are listed in the proxy section below.
 
+## Layout and motion (revised 2026-11-28)
+
+The first build was a tidy stack of card grids. The owner found it boring and
+asked for sliding pictures and blocks that come in and out while scrolling,
+pointing to turnerconstruction.com as the feel to aim for. Fonts and colours
+do not change: the logo's navy and gold, and the existing typeface.
+
+What was taken from that reference is the way the page moves and is laid out,
+not its content or look:
+
+- **Home hero.** A full-screen photo slider behind the headline: cross-fade,
+  slow push-in, a timer bar per slide, previous / pause / next, swipe on
+  touch. The header sits over it, see-through with a hairline, and turns solid
+  navy once the page scrolls.
+- **Four ways in.** "What have you found?" with four hairline-divided tiles
+  straight under the hero.
+- **Services as a scroll story.** A navy panel pinned on the left lists the
+  five services; the picture and words for each scroll past on the right and
+  the panel's gold marker slides to the one at mid-screen. On phones the panel
+  is dropped and the blocks stack.
+- **Sliding photo band.** A continuous band of site photos that pauses under
+  the pointer.
+- **Job rail.** Confirmed job cards in a sideways rail with arrows and swipe.
+- **Reveals.** Blocks slide in as they enter the screen and out as they leave,
+  from below or from either side, staggered within a row. Forms come in once
+  and stay.
+- **Small things.** A gold scroll-progress bar on the right edge; the logo's
+  arc draws itself on each page's opening band; the service area is a route
+  line from north to south that grows when revealed; the About page's
+  "how we work" is a timeline whose line fills as it is scrolled; links carry
+  an arrow that stretches on hover; the phone menu is full-screen.
+
+Rules the motion keeps to:
+
+- Nothing is hidden on the server or before scripts run. A block is only ever
+  hidden by the observer once it is known to be off screen, so the pages read
+  normally with scripts off and to search engines.
+- Everything stops for a visitor whose device asks for reduced motion: no
+  auto-advance, no sliding band, no reveals.
+- Only `opacity` and `transform` animate, so nothing reflows. Sideways
+  entrances are clipped by their section and cannot widen the page.
+- The hero slider has a pause control and stops while the pointer or keyboard
+  focus is on its controls.
+- No animation library. The pieces are `src/components/site/motion.tsx`,
+  `photo-slider.tsx`, `service-story.tsx`, `photo-band.tsx`, `slide-rail.tsx`,
+  `long-link.tsx`, `decor.tsx` and a block of CSS at the end of `globals.css`.
+
+The layout leans on photographs. Until the owner supplies them the slider and
+band show plain navy panels, which is the weakest the page will ever look.
+
 ## Wording and the confirm list
 
 All copy lives in typed content files under `src/content/site/`. There is no

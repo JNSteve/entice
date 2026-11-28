@@ -3,6 +3,8 @@ import { ArrowRightIcon, PhoneIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { company } from '@/content/site/company'
 import { shown } from '@/content/site/claims'
+import { Arc } from './decor'
+import { Reveal } from './motion'
 
 // Building blocks for the public website. Server components only.
 //
@@ -32,7 +34,9 @@ export function Section({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className={cn(TONE[tone], id && 'scroll-mt-20')}>
+    // overflow-x-clip: blocks that slide in from the side must never widen
+    // the page while they are parked off to one side.
+    <section id={id} className={cn(TONE[tone], 'overflow-x-clip', id && 'scroll-mt-20')}>
       <div
         className={cn(
           'mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 md:py-24',
@@ -99,7 +103,11 @@ export function SectionHeading({
   )
 }
 
-/** Navy band that opens every inner page. */
+/**
+ * Navy band that opens every inner page. The header is fixed and see-through
+ * at the top of the page, so this band carries the room for it. Its words
+ * rise in one after another and the logo's arc draws itself behind them.
+ */
 export function PageIntro({
   eyebrow,
   title,
@@ -109,15 +117,25 @@ export function PageIntro({
   title: string
   lead?: string
 }) {
+  const rise = (ms: number) => ({ '--rise-delay': `${ms}ms` }) as React.CSSProperties
   return (
-    <section className="bg-primary text-primary-foreground">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-14 sm:px-8 md:py-20">
-        <Eyebrow onNavy>{eyebrow}</Eyebrow>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+    <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <Arc className="absolute -right-24 bottom-0 hidden w-[44rem] opacity-40 md:block" />
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 pb-14 pt-32 sm:px-8 md:pb-20 md:pt-44">
+        <div className="site-rise" style={rise(0)}>
+          <Eyebrow onNavy>{eyebrow}</Eyebrow>
+        </div>
+        <h1
+          className="site-rise max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+          style={rise(120)}
+        >
           {title}
         </h1>
         {lead && (
-          <p className="max-w-2xl text-lg leading-relaxed text-primary-foreground/75">
+          <p
+            className="site-rise max-w-2xl text-lg leading-relaxed text-primary-foreground/75"
+            style={rise(240)}
+          >
             {lead}
           </p>
         )}
@@ -199,19 +217,22 @@ export function CtaBand({
   body?: string
 }) {
   return (
-    <section className="bg-primary text-primary-foreground">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center md:justify-between md:py-20">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            {title}
-          </h2>
-          <p className="text-lg leading-relaxed text-primary-foreground/75">
-            {body}
-          </p>
-        </div>
-        <div className="shrink-0">
+    <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <Arc className="absolute -left-40 -top-10 w-[40rem] rotate-180 opacity-25" delay={0} />
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-center md:justify-between md:py-28">
+        <Reveal from="left" className="max-w-2xl">
+          <div className="flex flex-col gap-3">
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+              {title}
+            </h2>
+            <p className="text-lg leading-relaxed text-primary-foreground/75">
+              {body}
+            </p>
+          </div>
+        </Reveal>
+        <Reveal from="right" delay={150} className="shrink-0">
           <ContactButtons onNavy />
-        </div>
+        </Reveal>
       </div>
     </section>
   )

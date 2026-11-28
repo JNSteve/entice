@@ -4,6 +4,7 @@ import { company } from '@/content/site/company'
 import { shown } from '@/content/site/claims'
 import { PageIntro, Section } from '@/components/site/blocks'
 import { ClaimTag } from '@/components/site/claim-tag'
+import { Reveal } from '@/components/site/motion'
 import { EnquiryForm } from './enquiry-form'
 
 export const metadata: Metadata = {
@@ -52,8 +53,12 @@ export default function ContactPage() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-          <EnquiryForm phone={phone?.display ?? null} />
+          {/* once: a form must not slide away while someone is typing in it. */}
+          <Reveal from="left" once>
+            <EnquiryForm phone={phone?.display ?? null} />
+          </Reveal>
 
+          <Reveal from="right" delay={150} once>
           <aside className="flex flex-col gap-8">
             <dl className="flex flex-col gap-6">
               {phone && (
@@ -93,6 +98,7 @@ export default function ContactPage() {
               secure link we sent you.
             </p>
           </aside>
+          </Reveal>
         </div>
       </Section>
     </>

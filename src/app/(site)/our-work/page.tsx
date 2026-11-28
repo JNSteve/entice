@@ -9,6 +9,7 @@ import {
   SquareList,
 } from '@/components/site/blocks'
 import { ClaimTag } from '@/components/site/claim-tag'
+import { Reveal } from '@/components/site/motion'
 import { PhotoSlot } from '@/components/site/photo-slot'
 
 export const metadata: Metadata = {
@@ -34,9 +35,12 @@ export default function OurWorkPage() {
 
       <Section>
         <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {cards.map((card) => (
-            <li key={card.slug} className="flex flex-col gap-5">
-              <PhotoSlot photo={card.photo} ratio="aspect-[16/10]" />
+          {cards.map((card, i) => (
+            <li key={card.slug}>
+              {/* Left column from the left, right column from the right. */}
+              <Reveal from={i % 2 === 0 ? 'left' : 'right'} delay={(i % 2) * 120}>
+                <div className="flex flex-col gap-5">
+              <PhotoSlot photo={card.photo} ratio="aspect-[16/10]" tone={i} />
               <div className="flex flex-col gap-3">
                 <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary/70">
                   {`${card.kind} · ${card.suburb}`}
@@ -52,6 +56,8 @@ export default function OurWorkPage() {
                   <SquareList items={card.points} />
                 </div>
               </div>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ul>

@@ -140,3 +140,140 @@
     @apply font-sans;
   }
 }
+/* ─── Public website motion (src/components/site/*) ───────────────────────────
+   Scroll reveals, the hero slider, the sliding photo band and the small
+   draw-in details. Everything here is switched off for visitors who ask their
+   device for reduced motion, and nothing is hidden unless JavaScript has run
+   (an element is only ever hidden by the observer in motion.tsx). */
+
+.site-reveal {
+  transition:
+    opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.site-reveal[data-shown='true'] {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.site-reveal[data-shown='false'] {
+  opacity: 0;
+  transform: var(--reveal-from, translate3d(0, 40px, 0));
+}
+/* Leaving through the top of the screen: carry on upwards, do not drop back. */
+.site-reveal[data-shown='false'][data-exit='top'] {
+  transform: var(--reveal-exit, translate3d(0, -40px, 0));
+}
+
+/* Entrance on page load (hero and page intros), staggered with --rise-delay. */
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.site-rise {
+  animation: site-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Slow push-in on the active hero photo. */
+@keyframes site-kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+.site-kenburns {
+  animation: site-kenburns 9s ease-out both;
+}
+
+/* Timer bar under the active hero slide. */
+@keyframes site-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The continuously sliding photo band. The track holds its content twice. */
+@keyframes site-band {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.site-band-track {
+  animation: site-band var(--band-duration, 60s) linear infinite;
+}
+.site-band:hover .site-band-track,
+.site-band:focus-within .site-band-track {
+  animation-play-state: paused;
+}
+
+/* Lines that draw themselves: the gold arc from the logo, underlines. */
+@keyframes site-draw {
+  from {
+    stroke-dashoffset: var(--draw-length, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.site-draw {
+  stroke-dasharray: var(--draw-length, 1000);
+  animation: site-draw 1600ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* The route line in "Where we work" grows when its block is revealed. */
+.site-route-fill {
+  transform-origin: left center;
+  transition: transform 1600ms cubic-bezier(0.3, 0.6, 0.2, 1) 200ms;
+}
+.site-reveal[data-shown='false'] .site-route-fill {
+  transform: scaleX(0);
+}
+
+/* A link whose arrow stretches on hover. */
+.site-arrow-line {
+  transition: width 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Hide the scrollbar of the drag-to-slide rails; arrows and swipe remain. */
+.site-rail {
+  scrollbar-width: none;
+}
+.site-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-reveal {
+    transition: none;
+  }
+  .site-reveal[data-shown='false'] {
+    opacity: 1;
+    transform: none;
+  }
+  .site-rise,
+  .site-kenburns,
+  .site-band-track,
+  .site-draw {
+    animation: none;
+  }
+  .site-draw {
+    stroke-dasharray: none;
+  }
+  .site-route-fill {
+    transition: none;
+  }
+  .site-reveal[data-shown='false'] .site-route-fill {
+    transform: none;
+  }
+}

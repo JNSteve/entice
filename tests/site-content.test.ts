@@ -39,6 +39,8 @@ describe('site content', () => {
     company.hero.headline,
     company.hero.lead,
     company.areaBlurb,
+    ...company.hero.slides.map((s) => s.caption),
+    ...company.choices.flatMap((c) => [c.title, c.body]),
     ...services.flatMap((s) => [
       s.short,
       s.intro,
@@ -69,7 +71,8 @@ describe('site content', () => {
 
   it('every photo slot has alt text', () => {
     const photos = [
-      company.hero.photo,
+      ...company.hero.slides.map((s) => s.photo),
+      ...company.gallery,
       ...services.map((s) => s.photo),
       ...work.map((w) => w.photo),
     ]

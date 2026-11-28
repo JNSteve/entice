@@ -3,6 +3,7 @@ import { SITE_URL, company } from '@/content/site/company'
 import { navLinks } from '@/content/site/nav'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
+import { ScrollProgress } from '@/components/site/motion'
 
 // The public website: Home (/home, shown at `/` to visitors by the proxy),
 // Services, About, Our work, Contact, Privacy. Static pages with their own
@@ -41,6 +42,7 @@ export default function SiteLayout({
       >
         Skip to content
       </a>
+      <ScrollProgress />
       <SiteHeader links={navLinks()} />
       <main id="main" className="flex-1">
         {children}

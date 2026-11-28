@@ -17,9 +17,14 @@ export default function NotFound() {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <SiteHeader links={navLinks()} />
       <main className="flex flex-1 items-center bg-primary text-primary-foreground">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-20 sm:px-8 md:py-28">
-          <Eyebrow onNavy>Page not found</Eyebrow>
-          <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-20 pt-36 sm:px-8 md:pb-28 md:pt-44">
+          <div className="site-rise">
+            <Eyebrow onNavy>Page not found</Eyebrow>
+          </div>
+          <h1
+            className="site-rise max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+            style={{ '--rise-delay': '120ms' } as React.CSSProperties}
+          >
             That page is not here.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-primary-foreground/75">

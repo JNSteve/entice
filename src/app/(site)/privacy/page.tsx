@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { company } from '@/content/site/company'
 import { shown } from '@/content/site/claims'
 import { PageIntro, Section } from '@/components/site/blocks'
+import { Reveal } from '@/components/site/motion'
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -12,12 +13,14 @@ export const metadata: Metadata = {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold tracking-tight text-primary">{title}</h2>
-      <div className="flex flex-col gap-3 leading-relaxed text-muted-foreground">
-        {children}
+    <Reveal>
+      <div className="flex flex-col gap-3 border-t border-border pt-8">
+        <h2 className="text-xl font-semibold tracking-tight text-primary">{title}</h2>
+        <div className="flex flex-col gap-3 leading-relaxed text-muted-foreground">
+          {children}
+        </div>
       </div>
-    </div>
+    </Reveal>
   )
 }
 
