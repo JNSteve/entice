@@ -71,7 +71,8 @@ export function canQuoteEnquiry(status: string, quoteId: string | null): boolean
 export function enquiryActionLabel(from: EnquiryStatus, to: EnquiryStatus): string {
   if (to === 'new') return 'Reopen'
   if (to === 'contacted') return 'Mark contacted'
-  if (to === 'closed') return 'Close'
+  // Not just "Close": the dialog it sits in has its own close button.
+  if (to === 'closed') return 'Close enquiry'
   if (to === 'spam') return 'Mark as spam'
   return ENQUIRY_STATUS_LABELS[to] ?? `${from} to ${to}`
 }
