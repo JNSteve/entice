@@ -48,3 +48,5 @@ next-env.d.ts
 # Public website: owner-supplied photo originals (may carry GPS metadata).
 # scripts/site-photos.mjs writes stripped web copies to public/site/photos/.
 site-photos/inbox/
+# Job photos pulled from the portal for the owner to choose from. Never public.
+site-photos/candidates/
