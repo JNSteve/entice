@@ -218,7 +218,7 @@ export function CtaBand({
 }) {
   return (
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
-      <Arc className="absolute -left-40 -top-10 w-[40rem] rotate-180 opacity-25" delay={0} />
+      <Arc className="absolute -left-40 -top-10 w-[40rem] rotate-180 opacity-25" delay={0} square={false} />
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-center md:justify-between md:py-28">
         <Reveal from="left" className="max-w-2xl">
           <div className="flex flex-col gap-3">

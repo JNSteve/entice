@@ -7,10 +7,13 @@ import { cn } from '@/lib/utils'
 export function Arc({
   className,
   delay = 300,
+  square = true,
 }: {
   className?: string
   /** Milliseconds before the line starts drawing. */
   delay?: number
+  /** Draw the logo's square under the arc. Off where the arc is only a curve. */
+  square?: boolean
 }) {
   return (
     <svg
@@ -32,15 +35,17 @@ export function Arc({
           } as React.CSSProperties
         }
       />
-      <rect
-        x="388"
-        y="128"
-        width="24"
-        height="24"
-        fill="#c9a868"
-        className="site-rise"
-        style={{ '--rise-delay': `${delay + 900}ms` } as React.CSSProperties}
-      />
+      {square && (
+        <rect
+          x="388"
+          y="128"
+          width="24"
+          height="24"
+          fill="#c9a868"
+          className="site-rise"
+          style={{ '--rise-delay': `${delay + 900}ms` } as React.CSSProperties}
+        />
+      )}
     </svg>
   )
 }
