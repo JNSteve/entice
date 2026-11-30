@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { company } from '@/content/site/company'
 import { about } from '@/content/site/about'
-import { visible } from '@/content/site/claims'
+import { shown, visible } from '@/content/site/claims'
 import {
   ColumnText,
   CtaBand,
@@ -24,6 +24,7 @@ export default function AboutPage() {
   const directors = visible(about.directors)
   const credentials = visible(about.credentials)
   const [lead, ...rest] = about.intro
+  const experience = shown(about.experience)
 
   return (
     <>
@@ -45,6 +46,14 @@ export default function AboutPage() {
                 <p className="site-lead text-muted-foreground">{paragraph}</p>
               </Reveal>
             ))}
+            {experience && (
+              <Reveal from="right" delay={rest.length * 120}>
+                <p className="site-lead text-muted-foreground">
+                  {experience}{' '}
+                  <ClaimTag confirmed={about.experience.confirmed} />
+                </p>
+              </Reveal>
+            )}
           </div>
         </div>
       </Section>

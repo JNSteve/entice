@@ -85,7 +85,15 @@ export const services: Service[] = [
     pending: [],
     forWho:
       'Builders, developers and property owners who want one contractor from clearance through to a build-ready site.',
-    photo: { file: null, alt: 'Excavator preparing a cleared site' },
+    // Supplied by the owner (2026-11-30) from a job worked on before ECR.
+    // It shows the kind of work, not an ECR project: the plant numbers and
+    // the name on the truck were removed before it was prepared. Do not
+    // caption it as an ECR job or add it to the Our work cards.
+    photo: {
+      file: 'civil-earthworks.jpg',
+      alt: 'Articulated dump truck and an excavator on a bulk earthworks site',
+      focus: '0% 0%',
+    },
   },
   {
     slug: 'contaminated-land',
@@ -104,7 +112,15 @@ export const services: Service[] = [
     pending: [claim('Removal of underground tanks and pits')],
     forWho:
       'Developers, councils and government agencies, environmental consultants, and owners selling or redeveloping land.',
-    photo: { file: null, alt: 'Contaminated soil being excavated and loaded' },
+    // Supplied by the owner (2026-11-30) from a job worked on before ECR.
+    // It shows the kind of work, not an ECR project: the name on the skip
+    // bin was removed before it was prepared. Do not caption it as an ECR
+    // job or add it to the Our work cards.
+    photo: {
+      file: 'remediation-excavator.jpg',
+      alt: 'Excavator working beside covered soil stockpiles',
+      focus: '17% 70%',
+    },
   },
   {
     slug: 'hazmat',
@@ -124,11 +140,9 @@ export const services: Service[] = [
     ],
     forWho:
       'Insurers, builders, property managers and owners of older buildings.',
-    photo: {
-      file: 'mould-containment.jpg',
-      alt: 'Plastic containment enclosure with a zip door set up for mould remediation',
-      focus: '50% 55%',
-    },
+    // The portal's one mould photo was tried here and rejected by the owner
+    // (2026-11-30). Leave the stand-in until a better picture is supplied.
+    photo: { file: null, alt: 'Containment set up for mould remediation' },
   },
 ]
 

@@ -5,6 +5,7 @@ export type Credential = { label: string; detail: string }
 
 export const about: {
   intro: string[]
+  experience: Claim
   reasons: { title: string; body: string }[]
   howWeWork: { title: string; body: string }[]
   directors: Claim<Director>[]
@@ -15,6 +16,15 @@ export const about: {
     'We work for insurers and loss adjusters, builders, property managers, schools, clubs and government. A lot of that work happens in buildings that stay open, so planning, isolation and communication matter as much as the removal itself.',
     'ECR works under both Queensland and NSW work health and safety law and runs one management system across both.',
   ],
+
+  // Where the people behind ECR learned the work. The owner asked for this
+  // line on 2026-11-30: it is about the team's own background at earlier
+  // employers, so it must never name a job or read as an ECR project.
+  // Wording drafted from the owner's note; unconfirmed until the owner
+  // approves the sentence.
+  experience: claim(
+    'Before ECR, our team worked on tier one infrastructure projects and residential builds. We bring the same planning and record keeping to every job, whatever its size.'
+  ),
 
   // The three reasons on the home page.
   reasons: [

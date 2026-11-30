@@ -94,14 +94,15 @@ export const company = {
 
   // The sliding band of site photos on the home page. No captions: pictures
   // of crews, plant and finished sites. Six or more reads best; there are
-  // five so far, all from the portal shortlist (2026-11-30). The house number
-  // was painted out of garage-made-safe.jpg.
+  // five so far, all ECR job photos from the portal (2026-11-30), four of
+  // them one garage job in order. The house number was painted out of
+  // garage-made-safe.jpg. Only ECR's own jobs belong under this heading.
   gallery: [
-    { file: 'wrapped-waste.jpg', alt: 'Asbestos waste wrapped and taped, ready for transport' },
-    { file: 'gable-opened.jpg', alt: 'Garage gable opened up after the asbestos sheeting was removed' },
-    { file: 'rooftop-sheeting.jpg', alt: 'Rooftop sealed with plastic sheeting around plant during make-safe works' },
+    { file: 'asbestos-gable-before.jpg', alt: 'Bonded asbestos sheeting on a garage gable before removal' },
+    { file: 'gable-opened-up.jpg', alt: 'Garage gable opened up after the asbestos sheeting was removed' },
     { file: 'frame-exposed.jpg', alt: 'Timber frame exposed after asbestos gable sheeting was removed' },
     { file: 'garage-made-safe.jpg', alt: 'Garage gable covered and made weathertight after removal' },
+    { file: 'rooftop-sheeting.jpg', alt: 'Rooftop sealed with plastic sheeting around plant during make-safe works' },
   ] as Photo[],
 
   areaBlurb:
