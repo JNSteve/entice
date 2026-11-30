@@ -114,6 +114,8 @@ export default function ServicesPage() {
                   <PhotoSlot
                     photo={service.photo}
                     tone={i}
+                    // The first picture is on screen when the page opens.
+                    eager={i === 0}
                     ratio="aspect-[4/3] lg:aspect-[4/5]"
                     className="relative"
                   />

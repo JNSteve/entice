@@ -29,5 +29,9 @@ export function visible<T extends { confirmed: boolean }>(
   return items.filter((i) => i.confirmed || show)
 }
 
-/** A photo slot. `file` is a name inside public/site/photos/, or null. */
-export type Photo = { file: string | null; alt: string }
+/**
+ * A photo slot. `file` is a name inside public/site/photos/, or null.
+ * `focus` is the part of the picture to keep in view when a slot crops it
+ * (a CSS object-position such as '60% 40%'); leave it off for the centre.
+ */
+export type Photo = { file: string | null; alt: string; focus?: string }

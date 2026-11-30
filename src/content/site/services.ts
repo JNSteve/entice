@@ -41,7 +41,12 @@ export const services: Service[] = [
     pending: [],
     forWho:
       'Insurers and loss adjusters, builders who have hit something unexpected, property managers, schools, clubs and homeowners.',
-    photo: { file: null, alt: 'Asbestos removal work area sealed and signed' },
+    // Portal job photo; the client's house number was painted out.
+    photo: {
+      file: 'asbestos-work-area-signed.jpg',
+      alt: 'Asbestos removal work area with barrier tape and a danger sign',
+      focus: '35% 70%',
+    },
   },
   {
     slug: 'demolition',
@@ -119,7 +124,11 @@ export const services: Service[] = [
     ],
     forWho:
       'Insurers, builders, property managers and owners of older buildings.',
-    photo: { file: null, alt: 'Hazardous materials clean-up inside a building' },
+    photo: {
+      file: 'mould-containment.jpg',
+      alt: 'Plastic containment enclosure with a zip door set up for mould remediation',
+      focus: '50% 55%',
+    },
   },
 ]
 

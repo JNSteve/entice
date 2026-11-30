@@ -66,14 +66,25 @@ export default function HomePage() {
             ),
           }))}
         />
-        {/* Keeps the words readable over any photo. */}
+        {/* Keeps the words readable over any photo.
+            - Phones and tablets: the words run the full width, so the whole
+              photo is veiled.
+            - Wide screens: the words sit on the left, so the veil is on the
+              left and the right of the photo is left clear.
+            - Top: under the see-through header, so its links read over sky.
+            - Bottom: under the slider controls. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-primary/65 lg:hidden" />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/70 to-primary/10"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-primary/95 via-primary/70 to-primary/5 lg:block"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-primary via-primary/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary/85 to-transparent"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/90 via-primary/35 to-transparent"
         />
 
         {/* pointer-events-none so a swipe anywhere on the hero reaches the

@@ -47,6 +47,7 @@ export function PhotoSlot({
           fill
           sizes={sizes}
           className="object-cover"
+          style={photo.focus ? { objectPosition: photo.focus } : undefined}
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : 'auto'}
         />

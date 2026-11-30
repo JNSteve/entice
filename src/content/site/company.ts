@@ -29,27 +29,40 @@ export const company = {
     eyebrow: 'South East Queensland and Northern NSW',
     headline: 'Asbestos removal, demolition and civil works.',
     lead: 'ECR takes on the work that has to happen before anything else can: asbestos and hazardous materials out, structures down, contaminated ground dealt with, and the site left ready to build on. One contractor and one set of records, from the first inspection to the clearance certificate.',
-    // The hero slider. Each slide is one photo and a short caption.
+    // The hero slider. Each slide is one photo and a short caption. `word` is
+    // only shown on the stand-in panel when a slide has no photo yet.
+    //
+    // These three are ECR job photos from the portal, chosen by the owner on
+    // 2026-11-30. The client's house number was painted out of the second one
+    // before it was prepared. Demolition, excavation and contaminated-ground
+    // slides are still wanted: add them here when the owner supplies photos.
     slides: [
       {
-        photo: { file: null, alt: 'Asbestos removal work area sealed and signed' },
+        photo: {
+          file: 'asbestos-removal-roof.jpg',
+          alt: 'Worker in protective coveralls and a harness removing asbestos sheeting from a garage roof',
+          focus: '62% 45%',
+        },
         caption: 'Asbestos removal',
         word: 'Asbestos',
       },
       {
-        photo: { file: null, alt: 'Building being taken down by excavator' },
-        caption: 'Demolition and strip-out',
-        word: 'Demolition',
+        photo: {
+          file: 'work-area-set-up.jpg',
+          alt: 'Asbestos work area closed off with barrier tape and a danger sign',
+          focus: '62% 72%',
+        },
+        caption: 'Work area set up',
+        word: 'Set up',
       },
       {
-        photo: { file: null, alt: 'Contaminated soil being excavated and loaded' },
-        caption: 'Contaminated land',
-        word: 'Remediation',
-      },
-      {
-        photo: { file: null, alt: 'Cleared site being shaped for a new build' },
-        caption: 'Civil works',
-        word: 'Civil',
+        photo: {
+          file: 'rooftop-make-safe.jpg',
+          alt: 'City rooftop sealed with plastic sheeting during make-safe works',
+          focus: '55% 62%',
+        },
+        caption: 'Rooftop make-safe',
+        word: 'Make safe',
       },
     ] as { photo: Photo; caption: string; word: string }[],
   },
@@ -80,14 +93,15 @@ export const company = {
   ],
 
   // The sliding band of site photos on the home page. No captions: pictures
-  // of crews, plant and finished sites. Six or more reads best.
+  // of crews, plant and finished sites. Six or more reads best; there are
+  // five so far, all from the portal shortlist (2026-11-30). The house number
+  // was painted out of garage-made-safe.jpg.
   gallery: [
-    { file: null, alt: 'Crew setting up an asbestos enclosure' },
-    { file: null, alt: 'Excavator on a demolition site' },
-    { file: null, alt: 'Wrapped asbestos waste ready for transport' },
-    { file: null, alt: 'Cleared slab after a strip-out' },
-    { file: null, alt: 'Soil being loaded for disposal' },
-    { file: null, alt: 'Finished site handed back' },
+    { file: 'wrapped-waste.jpg', alt: 'Asbestos waste wrapped and taped, ready for transport' },
+    { file: 'gable-opened.jpg', alt: 'Garage gable opened up after the asbestos sheeting was removed' },
+    { file: 'rooftop-sheeting.jpg', alt: 'Rooftop sealed with plastic sheeting around plant during make-safe works' },
+    { file: 'frame-exposed.jpg', alt: 'Timber frame exposed after asbestos gable sheeting was removed' },
+    { file: 'garage-made-safe.jpg', alt: 'Garage gable covered and made weathertight after removal' },
   ] as Photo[],
 
   areaBlurb:

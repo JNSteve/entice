@@ -110,7 +110,7 @@ export function PhotoSlider({
       >
         <div className="flex items-end justify-between gap-4">
           <p className="flex items-baseline gap-3 text-white">
-            <span className="font-mono text-xs text-white/60">
+            <span className="shrink-0 font-mono text-xs whitespace-nowrap text-white/70">
               {`${String(index + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`}
             </span>
             <span key={index} className="site-rise text-sm font-medium">
