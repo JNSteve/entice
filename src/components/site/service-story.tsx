@@ -45,11 +45,11 @@ export function ServiceStory({ items }: { items: StoryItem[] }) {
   }, [])
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-20">
+    <div className="grid gap-12 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[21rem_minmax(0,1fr)] xl:gap-24">
       <div className="hidden lg:block">
         <nav
           aria-label="Services"
-          className="sticky top-28 rounded-lg bg-primary p-8 text-primary-foreground"
+          className="sticky top-28 rounded-lg bg-primary px-8 py-9 text-primary-foreground"
         >
           <p className="font-mono text-xs text-white/50">
             {`${String(active + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`}
@@ -83,7 +83,7 @@ export function ServiceStory({ items }: { items: StoryItem[] }) {
         </nav>
       </div>
 
-      <div className="flex flex-col gap-20 lg:gap-0">
+      <div className="flex flex-col gap-20 lg:gap-32">
         {items.map((item, i) => (
           <article
             key={item.slug}
@@ -92,15 +92,15 @@ export function ServiceStory({ items }: { items: StoryItem[] }) {
             ref={(el) => {
               blocks.current[i] = el
             }}
-            className="flex scroll-mt-28 flex-col justify-center gap-7 lg:min-h-[78vh] lg:py-10"
+            className="flex scroll-mt-28 flex-col gap-8"
           >
             <Reveal from={i % 2 === 0 ? 'right' : 'left'}>{item.node}</Reveal>
             <Reveal delay={120}>
               <div className="flex flex-col gap-4">
-                <h3 className="text-3xl font-semibold tracking-tight text-balance text-primary sm:text-4xl">
+                <h3 className="site-h3 text-primary lg:text-[2rem] lg:leading-[1.15]">
                   {item.name}
                 </h3>
-                <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+                <p className="site-lead max-w-xl text-muted-foreground">
                   {item.short}
                 </p>
                 <div className="pt-1">

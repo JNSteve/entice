@@ -30,7 +30,7 @@ function Field({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm font-medium text-primary">
         {label}
         {hint && (
@@ -100,14 +100,12 @@ export function EnquiryForm({ phone }: { phone: string | null }) {
         ref={sentRef}
         tabIndex={-1}
         role="status"
-        className="outline-none flex flex-col gap-4 rounded-md border border-border bg-card p-8"
+        className="flex flex-col gap-5 rounded-lg border border-border bg-card p-8 outline-none sm:p-10"
       >
         <span className="flex size-11 items-center justify-center rounded-md bg-primary">
           <CheckIcon aria-hidden className="size-5 text-[#c9a868]" />
         </span>
-        <h2 className="text-2xl font-semibold tracking-tight text-primary">
-          Thanks, we have your enquiry.
-        </h2>
+        <h2 className="site-h3 text-primary">Thanks, we have your enquiry.</h2>
         <p className="leading-relaxed text-muted-foreground">
           {state.number
             ? `Your reference is ${state.number}. We will be in touch soon.`
@@ -133,7 +131,7 @@ export function EnquiryForm({ phone }: { phone: string | null }) {
     <form
       action={formAction}
       noValidate
-      className="flex flex-col gap-5 rounded-md border border-border bg-card p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-lg border border-border bg-card p-6 sm:p-10"
     >
       {state.status === 'error' && (
         <p
@@ -144,7 +142,7 @@ export function EnquiryForm({ phone }: { phone: string | null }) {
         </p>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
         <Field id="name" label="Your name" error={errors.name}>
           <input
             id="name"
@@ -254,7 +252,7 @@ export function EnquiryForm({ phone }: { phone: string | null }) {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           {'We use your details to reply to you. See our '}
           <Link href="/privacy" className="font-medium text-primary underline">
@@ -265,7 +263,7 @@ export function EnquiryForm({ phone }: { phone: string | null }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-primary px-7 text-base font-semibold text-primary-foreground transition-colors hover:bg-[#1d2a52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+          className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-primary px-8 text-base font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-[#1d2a52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         >
           {pending ? 'Sending…' : 'Send enquiry'}
         </button>

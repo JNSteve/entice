@@ -24,10 +24,10 @@ function Detail({
 }) {
   return (
     <div className="flex gap-4">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary/10">
         <Icon aria-hidden className="size-5 text-primary" />
       </span>
-      <div className="flex min-w-0 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-col gap-1">
         <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/70">
           {label}
         </dt>
@@ -52,15 +52,15 @@ export default function ContactPage() {
       />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-20 xl:gap-28">
           {/* once: a form must not slide away while someone is typing in it. */}
           <Reveal from="left" once>
             <EnquiryForm phone={phone?.display ?? null} />
           </Reveal>
 
           <Reveal from="right" delay={150} once>
-          <aside className="flex flex-col gap-8">
-            <dl className="flex flex-col gap-6">
+          <aside className="flex flex-col gap-10">
+            <dl className="flex flex-col gap-7">
               {phone && (
                 <Detail icon={PhoneIcon} label="Phone">
                   <a className="font-medium text-primary hover:underline" href={`tel:${phone.tel}`}>
@@ -86,14 +86,14 @@ export default function ContactPage() {
             </dl>
 
             {(legalName || abn) && (
-              <p className="flex flex-wrap items-center gap-2 border-t border-border pt-6 text-sm text-muted-foreground">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-8 text-sm text-muted-foreground">
                 {legalName && <span>{legalName}</span>}
                 {abn && <span>{`ABN ${abn}`}</span>}
                 <ClaimTag confirmed={company.abn.confirmed && company.legalName.confirmed} />
               </p>
             )}
 
-            <p className="rounded-md bg-secondary p-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="rounded-lg bg-secondary p-6 text-sm leading-relaxed text-muted-foreground">
               Already a client? Your documents and work requests are on the
               secure link we sent you.
             </p>

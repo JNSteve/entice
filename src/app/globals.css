@@ -277,3 +277,108 @@
     transform: none;
   }
 }
+
+/* ─── Public website layout system ────────────────────────────────────────────
+   One container, one vertical rhythm and one type scale for every page of the
+   public site, so nothing is sized by eye in the page files. In a layer so a
+   utility class on the same element can still override it. */
+
+:root {
+  --site-max: 80rem; /* widest the content gets */
+  --site-gutter: 1.25rem; /* room either side of it */
+}
+@media (min-width: 640px) {
+  :root {
+    --site-gutter: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --site-gutter: 3rem;
+  }
+}
+
+@layer components {
+  /* The content column. Every band of every page lines up on it. */
+  .site-shell {
+    width: 100%;
+    max-width: var(--site-max);
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+  }
+
+  /* Space above and below a band. */
+  .site-section {
+    padding-block: 4rem;
+  }
+
+  /* Type scale. h1 opens a page, h2 a band, h3 a block inside a band. */
+  .site-h1,
+  .site-h1-hero,
+  .site-h2,
+  .site-h3 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .site-h1-hero {
+    font-size: 2.5rem;
+    line-height: 1.04;
+  }
+  .site-h1 {
+    font-size: 2.375rem;
+    line-height: 1.08;
+  }
+  .site-h2 {
+    font-size: 1.875rem;
+    line-height: 1.14;
+  }
+  .site-h3 {
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .site-lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 640px) {
+    .site-h1-hero {
+      font-size: 3.5rem;
+    }
+    .site-h1 {
+      font-size: 3rem;
+    }
+    .site-h2 {
+      font-size: 2.25rem;
+    }
+    .site-h3 {
+      font-size: 1.5rem;
+    }
+    .site-lead {
+      font-size: 1.125rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .site-section {
+      padding-block: 6rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-h1-hero {
+      font-size: 4.5rem;
+    }
+    .site-h1 {
+      font-size: 3.75rem;
+    }
+    .site-h2 {
+      font-size: 2.75rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .site-section {
+      padding-block: 7.5rem;
+    }
+  }
+}

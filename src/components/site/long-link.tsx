@@ -21,7 +21,8 @@ export function LongLink({
     <Link
       href={href}
       className={cn(
-        'group/long inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.18em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a868]',
+        // py-3: the words are small, so the padding makes it a fair target.
+        'group/long -my-3 inline-flex items-center gap-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]',
         onNavy ? 'text-white' : 'text-primary',
         className
       )}

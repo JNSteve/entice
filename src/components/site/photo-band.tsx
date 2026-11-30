@@ -26,7 +26,6 @@ export function PhotoBand({
         <PhotoSlot
           photo={photo}
           tone={i}
-          ratio={i % 3 === 1 ? 'aspect-[4/5] sm:aspect-[4/3]' : 'aspect-[4/3]'}
           sizes="(min-width: 1024px) 30rem, (min-width: 640px) 26rem, 72vw"
         />
       </li>

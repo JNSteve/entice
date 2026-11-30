@@ -34,21 +34,19 @@ export default function OurWorkPage() {
       />
 
       <Section>
-        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+        <ul className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-16 lg:gap-y-24">
           {cards.map((card, i) => (
             <li key={card.slug}>
               {/* Left column from the left, right column from the right. */}
               <Reveal from={i % 2 === 0 ? 'left' : 'right'} delay={(i % 2) * 120}>
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-6">
               <PhotoSlot photo={card.photo} ratio="aspect-[16/10]" tone={i} />
               <div className="flex flex-col gap-3">
                 <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary/70">
                   {`${card.kind} · ${card.suburb}`}
                   <ClaimTag confirmed={card.confirmed} />
                 </p>
-                <h2 className="text-2xl font-semibold tracking-tight text-primary">
-                  {card.title}
-                </h2>
+                <h2 className="site-h3 text-primary">{card.title}</h2>
                 <p className="leading-relaxed text-muted-foreground">
                   {card.summary}
                 </p>

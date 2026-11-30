@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Reveal>
-      <div className="flex flex-col gap-3 border-t border-border pt-8">
-        <h2 className="text-xl font-semibold tracking-tight text-primary">{title}</h2>
+      <div className="flex flex-col gap-4 border-t border-border pt-8">
+        <h2 className="site-h3 text-primary">{title}</h2>
         <div className="flex flex-col gap-3 leading-relaxed text-muted-foreground">
           {children}
         </div>
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
       />
 
       <Section>
-        <div className="flex max-w-3xl flex-col gap-10">
+        <div className="flex max-w-3xl flex-col gap-12">
           <Block title="What we collect">
             <p>
               When you send an enquiry we keep what you type into the form: your

@@ -65,7 +65,7 @@ export function SiteHeader({ links }: { links: NavLink[] }) {
         className="group/header fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] text-white transition-[background-color,box-shadow] duration-300 data-[open=true]:bg-primary data-[scrolled=true]:bg-primary/95 data-[scrolled=true]:shadow-[0_10px_30px_rgba(0,0,0,0.25)] data-[scrolled=true]:backdrop-blur"
       >
         <div className="border-b border-white/15 transition-colors duration-300 group-data-[scrolled=true]/header:border-white/5">
-          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 transition-[height] duration-300 sm:px-8 md:h-20 md:group-data-[scrolled=true]/header:h-16">
+          <div className="site-shell flex h-16 items-center justify-between gap-6 transition-[height] duration-300 md:h-20 md:group-data-[scrolled=true]/header:h-16">
             <Link
               href="/"
               onClick={() => setOpen(false)}
@@ -82,7 +82,7 @@ export function SiteHeader({ links }: { links: NavLink[] }) {
               />
             </Link>
 
-            <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
+            <nav aria-label="Main" className="hidden items-center gap-8 md:flex lg:gap-10">
               {links.map((link) => (
                 <Link
                   key={link.href}
@@ -110,7 +110,7 @@ export function SiteHeader({ links }: { links: NavLink[] }) {
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="hidden h-10 items-center gap-2 rounded-md bg-[#c9a868] px-4 text-sm font-semibold text-primary transition-colors hover:bg-[#b8975a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868] sm:inline-flex"
+                className="hidden h-10 items-center gap-2 rounded-md bg-[#c9a868] px-5 text-sm font-semibold whitespace-nowrap text-primary transition-colors hover:bg-[#b8975a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868] sm:inline-flex"
               >
                 Request a quote
                 <ArrowRightIcon aria-hidden className="size-4" />
@@ -138,7 +138,7 @@ export function SiteHeader({ links }: { links: NavLink[] }) {
       {open && (
         <div
           id="site-menu"
-          className="fixed inset-0 z-30 flex flex-col overflow-y-auto bg-primary px-5 pb-10 pt-[calc(env(safe-area-inset-top)+5.5rem)] text-white sm:px-8 md:hidden"
+          className="site-shell fixed inset-0 z-30 flex max-w-none flex-col overflow-y-auto bg-primary pb-10 pt-[calc(env(safe-area-inset-top)+5.5rem)] text-white md:hidden"
         >
           <nav aria-label="Main, mobile" className="flex flex-col">
             {links.map((link, i) => (

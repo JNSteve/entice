@@ -25,7 +25,7 @@ export function Arc({
       <path
         d="M10 250 Q 400 -130 790 250"
         stroke="#c9a868"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
         className="site-draw"
         style={

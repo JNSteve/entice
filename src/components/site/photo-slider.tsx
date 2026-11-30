@@ -96,9 +96,11 @@ export function PhotoSlider({
         )
       })}
 
-      {/* Controls: bottom right, clear of the headline. */}
+      {/* Controls: bottom right of the content column, clear of the headline. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10 md:bottom-12">
+      <div className="site-shell flex justify-end">
       <div
-        className="absolute inset-x-5 bottom-6 z-10 flex flex-col gap-4 sm:inset-x-8 md:bottom-10 md:left-auto md:right-10 md:w-[22rem]"
+        className="pointer-events-auto flex w-full flex-col gap-4 md:w-[22rem]"
         onPointerEnter={() => setHovering(true)}
         onPointerLeave={() => setHovering(false)}
         onFocus={() => setHovering(true)}
@@ -136,7 +138,7 @@ export function PhotoSlider({
         </div>
 
         {/* One segment per slide; the active one fills over the interval. */}
-        <div className="flex gap-1.5" aria-hidden>
+        <div className="flex gap-2" aria-hidden>
           {slides.map((_, i) => (
             <span key={i} className="h-0.5 flex-1 overflow-hidden bg-white/25">
               <span
@@ -153,6 +155,8 @@ export function PhotoSlider({
             </span>
           ))}
         </div>
+      </div>
+      </div>
       </div>
     </div>
   )

@@ -17,17 +17,17 @@ export default function NotFound() {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <SiteHeader links={navLinks()} />
       <main className="flex flex-1 items-center bg-primary text-primary-foreground">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-20 pt-36 sm:px-8 md:pb-28 md:pt-44">
+        <div className="site-shell flex flex-col gap-6 pb-24 pt-36 md:pb-32 md:pt-48">
           <div className="site-rise">
             <Eyebrow onNavy>Page not found</Eyebrow>
           </div>
           <h1
-            className="site-rise max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+            className="site-h1 site-rise max-w-3xl"
             style={{ '--rise-delay': '120ms' } as React.CSSProperties}
           >
             That page is not here.
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-primary-foreground/75">
+          <p className="site-lead max-w-xl text-primary-foreground/75">
             It may have moved when we rebuilt the website, or the address may
             have a typo. Everything we do is on the services page.
           </p>
@@ -35,7 +35,7 @@ export default function NotFound() {
             <QuoteButton href="/services">See our services</QuoteButton>
             <Link
               href="/"
-              className="inline-flex h-12 items-center justify-center rounded-md border border-white/30 px-6 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex h-12 items-center justify-center rounded-md border border-white/30 px-6 text-base font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Back to the home page
             </Link>

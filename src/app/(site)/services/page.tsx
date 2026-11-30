@@ -35,12 +35,12 @@ export default function ServicesPage() {
         aria-label="Services on this page"
         className="sticky top-16 z-20 border-b border-border bg-card/95 backdrop-blur"
       >
-        <ul className="site-rail mx-auto flex w-full max-w-6xl gap-x-7 overflow-x-auto px-5 py-4 sm:px-8">
+        <ul className="site-shell site-rail flex gap-x-8 overflow-x-auto py-1.5">
           {services.map((service) => (
             <li key={service.slug} className="shrink-0">
               <Link
                 href={`#${service.slug}`}
-                className="text-sm font-medium text-primary/75 transition-colors hover:text-primary"
+                className="block py-3 text-sm font-medium whitespace-nowrap text-primary/75 transition-colors hover:text-primary"
               >
                 {service.name}
               </Link>
@@ -57,16 +57,13 @@ export default function ServicesPage() {
             key={service.slug}
             id={service.slug}
             tone={flip ? 'white' : 'ground'}
-            className="md:py-28"
           >
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-20 xl:gap-28">
               {/* The words come in from one side, the picture from the other. */}
               <Reveal from={flip ? 'right' : 'left'} className={cn(flip && 'lg:order-2')}>
-                <div className="flex flex-col gap-6">
-                  <h2 className="text-3xl font-semibold tracking-tight text-balance text-primary sm:text-5xl">
-                    {service.name}
-                  </h2>
-                  <p className="text-lg leading-relaxed">{service.intro}</p>
+                <div className="flex flex-col gap-7">
+                  <h2 className="site-h2 text-primary">{service.name}</h2>
+                  <p className="site-lead">{service.intro}</p>
 
                   <div className="flex flex-col gap-4">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/70">
@@ -84,7 +81,7 @@ export default function ServicesPage() {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-2 border-t border-border pt-5">
+                  <div className="flex flex-col gap-3 border-t border-border pt-7">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/70">
                       Who it is for
                     </h3>
@@ -93,7 +90,7 @@ export default function ServicesPage() {
                     </p>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-1">
                     <QuoteButton href={`/contact?service=${service.slug}`}>
                       Ask about this service
                     </QuoteButton>

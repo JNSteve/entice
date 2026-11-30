@@ -3,7 +3,9 @@ import { company } from '@/content/site/company'
 import { about } from '@/content/site/about'
 import { visible } from '@/content/site/claims'
 import {
+  ColumnText,
   CtaBand,
+  HairlineColumns,
   PageIntro,
   Section,
   SectionHeading,
@@ -31,64 +33,58 @@ export default function AboutPage() {
       />
 
       <Section>
-        <div className="flex max-w-3xl flex-col gap-7">
-          <Reveal>
-            <p className="text-2xl leading-snug text-primary sm:text-3xl">{lead}</p>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+          <Reveal from="left">
+            <p className="text-2xl leading-snug tracking-tight text-primary sm:text-[1.75rem] sm:leading-[1.35]">
+              {lead}
+            </p>
           </Reveal>
-          {rest.map((paragraph, i) => (
-            <Reveal key={paragraph} delay={i * 100}>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                {paragraph}
-              </p>
-            </Reveal>
-          ))}
+          <div className="flex flex-col gap-6">
+            {rest.map((paragraph, i) => (
+              <Reveal key={paragraph} from="right" delay={i * 120}>
+                <p className="site-lead text-muted-foreground">{paragraph}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* How we work: a line that fills as the steps are scrolled through. */}
+      {/* How we work: the heading stays put while the steps scroll past, and
+          the line beside them fills as they are scrolled through. */}
       <Section tone="white">
-        <Reveal>
-          <SectionHeading
-            eyebrow="How we work"
-            title="The same controls on every job."
-            lead="Small job or large, these four things do not change."
-          />
-        </Reveal>
-        <ol className="relative mt-16 flex flex-col gap-14 md:gap-20">
-          <span
-            aria-hidden
-            className="absolute bottom-2 left-[7px] top-2 w-px bg-primary/15 md:left-1/2"
-          >
-            <ScrollFill />
-          </span>
-          {about.howWeWork.map((item, i) => {
-            const right = i % 2 === 1
-            return (
-              <li
-                key={item.title}
-                className="relative grid pl-10 md:grid-cols-2 md:gap-20 md:pl-0"
-              >
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <SectionHeading
+              eyebrow="How we work"
+              title="The same controls on every job."
+              lead="Small job or large, these four things do not change."
+            />
+          </Reveal>
+          <ol className="relative flex flex-col gap-12 pl-10 lg:gap-16 lg:pl-12">
+            <span
+              aria-hidden
+              className="absolute bottom-2 left-[7px] top-2 w-px bg-primary/15"
+            >
+              <ScrollFill />
+            </span>
+            {about.howWeWork.map((item, i) => (
+              <li key={item.title} className="relative">
                 <span
                   aria-hidden
-                  className="absolute left-0 top-1.5 size-[15px] rounded-full border-2 border-[#c9a868] bg-card md:left-1/2 md:-translate-x-1/2"
+                  className="absolute -left-10 top-1.5 size-[15px] rounded-full border-2 border-[#c9a868] bg-card lg:-left-12"
                 />
-                <Reveal
-                  from={right ? 'right' : 'left'}
-                  className={right ? 'md:col-start-2' : 'md:text-right'}
-                >
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-2xl font-semibold tracking-tight text-primary">
-                      {item.title}
-                    </h3>
-                    <p className="text-lg leading-relaxed text-muted-foreground">
+                <Reveal from="right" delay={i * 60}>
+                  <div className="flex flex-col gap-3">
+                    <h3 className="site-h3 text-primary">{item.title}</h3>
+                    <p className="leading-relaxed text-muted-foreground">
                       {item.body}
                     </p>
                   </div>
                 </Reveal>
               </li>
-            )
-          })}
-        </ol>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       {/* Named people: present only once the owner confirms them. */}
@@ -97,30 +93,24 @@ export default function AboutPage() {
           <Reveal>
             <SectionHeading eyebrow="Who runs it" title="The directors." />
           </Reveal>
-          <ul className="mt-14 grid border-t border-border md:grid-cols-3">
-            {directors.map((d, i) => (
-              <li
+          <HairlineColumns className="mt-12 lg:mt-16">
+            {directors.map((d) => (
+              <ColumnText
                 key={d.value.name}
-                className="border-b border-border md:border-b-0 md:border-r md:last:border-r-0"
+                title={
+                  <span className="flex flex-wrap items-center gap-2">
+                    {d.value.name}
+                    <ClaimTag confirmed={d.confirmed} />
+                  </span>
+                }
               >
-                <Reveal delay={i * 120} className="h-full">
-                  <div className="flex h-full flex-col gap-2 py-8 md:px-8 md:first:pl-0">
-                    <span aria-hidden className="size-2 bg-[#c9a868]" />
-                    <h3 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight text-primary">
-                      {d.value.name}
-                      <ClaimTag confirmed={d.confirmed} />
-                    </h3>
-                    <p className="text-sm font-medium text-primary/70">
-                      {d.value.title}
-                    </p>
-                    <p className="leading-relaxed text-muted-foreground">
-                      {d.value.bio}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
+                <p className="pb-2 text-sm font-medium text-primary/70">
+                  {d.value.title}
+                </p>
+                <p>{d.value.bio}</p>
+              </ColumnText>
             ))}
-          </ul>
+          </HairlineColumns>
         </Section>
       )}
 
@@ -133,10 +123,10 @@ export default function AboutPage() {
               title="What we hold."
             />
           </Reveal>
-          <dl className="mt-12 grid gap-x-12 md:grid-cols-2">
+          <dl className="mt-12 grid gap-x-16 md:grid-cols-2 lg:mt-16 lg:gap-x-24">
             {credentials.map((c, i) => (
               <Reveal key={c.value.label} delay={(i % 2) * 100}>
-                <div className="flex flex-col gap-1 border-t border-border py-5">
+                <div className="flex flex-col gap-1.5 border-t border-border py-6">
                   <dt className="flex flex-wrap items-center gap-2 font-semibold text-primary">
                     {c.value.label}
                     <ClaimTag confirmed={c.confirmed} />
@@ -150,7 +140,7 @@ export default function AboutPage() {
       )}
 
       <Section tone="tint">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
           <Reveal from="left">
             <SectionHeading
               eyebrow="Where we work"

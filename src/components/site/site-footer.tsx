@@ -7,12 +7,13 @@ import { navLinks } from '@/content/site/nav'
 import { shown, visible } from '@/content/site/claims'
 import { ClaimTag } from './claim-tag'
 
+// py-1.5 gives each link a fair tap height; the lists use a small gap to match.
 const linkClass =
-  'text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]'
+  'py-1.5 text-sm leading-snug text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]'
 
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9a868]">
+    <h2 className="pb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#c9a868]">
       {children}
     </h2>
   )
@@ -27,8 +28,8 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-[#101830] pb-[env(safe-area-inset-bottom)] text-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div className="flex flex-col gap-4">
+      <div className="site-shell grid gap-12 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-16">
+        <div className="flex flex-col gap-5">
           <Image
             src="/site/logo.png"
             alt="Entice Civil & Remediation"
@@ -42,7 +43,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav aria-label="Services" className="flex flex-col gap-3">
+        <nav aria-label="Services" className="flex flex-col items-start gap-0.5">
           <Heading>Services</Heading>
           {services.map((s) => (
             <Link key={s.slug} href={`/services#${s.slug}`} className={linkClass}>
@@ -51,7 +52,7 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        <nav aria-label="Company" className="flex flex-col gap-3">
+        <nav aria-label="Company" className="flex flex-col items-start gap-0.5">
           <Heading>Company</Heading>
           {navLinks().map((l) => (
             <Link key={l.href} href={l.href} className={linkClass}>
@@ -63,7 +64,7 @@ export function SiteFooter() {
           </Link>
         </nav>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col items-start gap-0.5">
           <Heading>Contact</Heading>
           {phone && (
             <a href={`tel:${phone.tel}`} className={linkClass}>
@@ -78,13 +79,13 @@ export function SiteFooter() {
           <Link href="/contact" className={linkClass}>
             Send an enquiry
           </Link>
-          <p className="text-sm text-white/70">{company.serviceArea}</p>
+          <p className="py-1.5 text-sm leading-snug text-white/70">{company.serviceArea}</p>
         </div>
       </div>
 
       {credentials.length > 0 && (
         <div className="border-t border-white/10">
-          <ul className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-xs text-white/60 sm:px-8">
+          <ul className="site-shell flex flex-wrap gap-x-8 gap-y-2 py-6 text-xs text-white/60">
             {credentials.map((c) => (
               <li key={c.value.label} className="flex items-center gap-2">
                 <span>{`${c.value.label}: ${c.value.detail}`}</span>
@@ -96,7 +97,7 @@ export function SiteFooter() {
       )}
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="site-shell flex flex-col gap-3 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{`© ${new Date().getFullYear()} ${legalName ?? company.name}`}</span>
             {abn && (
@@ -112,7 +113,7 @@ export function SiteFooter() {
             rel="nofollow"
             // Almost no visitor uses this; do not prefetch it on every page.
             prefetch={false}
-            className="text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
+            className="-my-2 py-2 text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
           >
             Staff login
           </Link>

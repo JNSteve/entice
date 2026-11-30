@@ -3,6 +3,11 @@
 import { useRef } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 
+// The rail's left edge: on the content column (.site-shell), however wide the
+// screen is.
+const EDGE =
+  'max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)))'
+
 /**
  * A row of cards that slides sideways: swipe or drag it, or use the arrows.
  * The row lines up with the page's content on the left and runs off the
@@ -33,8 +38,8 @@ export function SlideRail({
     'inline-flex size-11 items-center justify-center rounded-full border border-primary/25 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="mx-auto flex w-full max-w-6xl items-end justify-between gap-6 px-5 sm:px-8">
+    <div className="flex flex-col gap-12 lg:gap-16">
+      <div className="site-shell flex items-end justify-between gap-6">
         {heading}
         <div className="flex shrink-0 gap-2">
           <button type="button" aria-label="Slide back" onClick={() => slide(-1)} className={arrow}>
@@ -52,11 +57,11 @@ export function SlideRail({
         tabIndex={0}
         className="site-rail flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         style={{
-          // Left edge in line with the max-w-6xl content; bleed to the right.
-          paddingInline:
-            'max(1.25rem, calc((100vw - 72rem) / 2 + 2rem)) 1.25rem',
-          scrollPaddingInline:
-            'max(1.25rem, calc((100vw - 72rem) / 2 + 2rem)) 1.25rem',
+          // Left edge on the content column (.site-shell); bleed to the right.
+          // Percentages here are of the rail's own parent, which is the full
+          // width of the band, so this matches the column exactly.
+          paddingInline: `${EDGE} var(--site-gutter)`,
+          scrollPaddingInline: `${EDGE} var(--site-gutter)`,
         }}
       >
         {children}
