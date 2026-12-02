@@ -18,12 +18,14 @@ export const company = {
   serviceArea: 'South East Queensland and Northern NSW',
   regions: ['Brisbane', 'Gold Coast', 'Tweed', 'Northern Rivers', 'Coffs Coast'],
 
-  // Held in the portal's Settings. Unconfirmed until the owner agrees each
-  // should be published: the email in particular is a director's own address.
+  // Legal name, ABN and phone are held in the portal's Settings and stay
+  // unconfirmed until the owner agrees each should be published.
   legalName: claim('Entice Civil & Remediation Pty Ltd'),
   abn: claim('75 698 881 560'),
   phone: claim({ display: '0434 149 935', tel: '+61434149935' }),
-  email: claim('nick@ecr.com.au'),
+  // The public address, given by the owner on 2026-12-02 in place of a
+  // director's own address. Confirmed.
+  email: claim('hello@ecr.com.au', true),
 
   hero: {
     eyebrow: 'South East Queensland and Northern NSW',

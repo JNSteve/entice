@@ -3,7 +3,7 @@ import { company } from '@/content/site/company'
 import { services } from '@/content/site/services'
 import { about } from '@/content/site/about'
 import { work } from '@/content/site/work'
-import { visible } from '@/content/site/claims'
+import { shown, visible } from '@/content/site/claims'
 import {
   ColumnText,
   ContactButtons,
@@ -182,6 +182,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow={`Why ${company.shortName}`}
             title="Run by the people who do the work."
+            lead={shown(about.experience) ?? undefined}
           />
         </Reveal>
         <HairlineColumns className="mt-12 lg:mt-16">

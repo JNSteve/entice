@@ -17,13 +17,14 @@ export const about: {
     'ECR works under both Queensland and NSW work health and safety law and runs one management system across both.',
   ],
 
-  // Where the people behind ECR learned the work. The owner asked for this
-  // line on 2026-11-30: it is about the team's own background at earlier
-  // employers, so it must never name a job or read as an ECR project.
-  // Wording drafted from the owner's note; unconfirmed until the owner
-  // approves the sentence.
+  // The team's experience. The owner asked for this line (2026-11-30) and
+  // set its tone on 2026-12-02: no "before ECR", confident, "that's our
+  // experience". Confirmed. The subject must stay the team: those jobs were
+  // delivered under other companies, so it must never name a job or say
+  // that ECR itself delivered them.
   experience: claim(
-    'Before ECR, our team worked on tier one infrastructure projects and residential builds. We bring the same planning and record keeping to every job, whatever its size.'
+    'Our team’s experience runs from tier one infrastructure projects to residential builds. We bring that tier one standard of planning, safety and record keeping to every job, whatever its size.',
+    true
   ),
 
   // The three reasons on the home page.

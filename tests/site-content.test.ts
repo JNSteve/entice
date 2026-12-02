@@ -102,6 +102,7 @@ describe('site content', () => {
       ...about.credentials.map((c) => c.confirmed && `credential:${c.value.label}`),
       ...work.map((w) => w.confirmed && `work:${w.slug}`),
     ].filter(Boolean)
-    expect(confirmed).toEqual([])
+    // 2026-12-02: the owner gave hello@ecr.com.au as the public email.
+    expect(confirmed).toEqual(['email'])
   })
 })
