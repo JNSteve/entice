@@ -66,7 +66,13 @@ export const services: Service[] = [
     pending: [],
     forWho:
       'Builders and developers, insurers managing damaged buildings, and owners clearing a site.',
-    photo: { file: null, alt: 'Internal strip-out in progress' },
+    // An ECR job photo standing in until a demolition photo is supplied
+    // (owner, 2026-12-02: no blank panels on the live site).
+    photo: {
+      file: 'frame-exposed.jpg',
+      alt: 'Garage gable stripped back to its timber frame',
+      focus: '60% 50%',
+    },
   },
   {
     slug: 'civil',
@@ -141,8 +147,14 @@ export const services: Service[] = [
     forWho:
       'Insurers, builders, property managers and owners of older buildings.',
     // The portal's one mould photo was tried here and rejected by the owner
-    // (2026-11-30). Leave the stand-in until a better picture is supplied.
-    photo: { file: null, alt: 'Containment set up for mould remediation' },
+    // (2026-11-30). This ECR make-safe photo stands in until a better
+    // hazardous materials picture is supplied (owner, 2026-12-02: no blank
+    // panels on the live site).
+    photo: {
+      file: 'rooftop-containment.jpg',
+      alt: 'City rooftop sealed with sheeting during make-safe works',
+      focus: '50% 62%',
+    },
   },
 ]
 

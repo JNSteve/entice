@@ -18,11 +18,12 @@ export const company = {
   serviceArea: 'South East Queensland and Northern NSW',
   regions: ['Brisbane', 'Gold Coast', 'Tweed', 'Northern Rivers', 'Coffs Coast'],
 
-  // Legal name, ABN and phone are held in the portal's Settings and stay
-  // unconfirmed until the owner agrees each should be published.
-  legalName: claim('Entice Civil & Remediation Pty Ltd'),
-  abn: claim('75 698 881 560'),
-  phone: claim({ display: '0434 149 935', tel: '+61434149935' }),
+  // Legal name, ABN and phone as held in the portal's Settings. Published on
+  // the owner's instruction of 2026-12-02 that the live site must not have
+  // blanks where these belong.
+  legalName: claim('Entice Civil & Remediation Pty Ltd', true),
+  abn: claim('75 698 881 560', true),
+  phone: claim({ display: '0434 149 935', tel: '+61434149935' }, true),
   // The public address, given by the owner on 2026-12-02 in place of a
   // director's own address. Confirmed.
   email: claim('hello@ecr.com.au', true),
@@ -34,10 +35,10 @@ export const company = {
     // The hero slider. Each slide is one photo and a short caption. `word` is
     // only shown on the stand-in panel when a slide has no photo yet.
     //
-    // These three are ECR job photos from the portal, chosen by the owner on
-    // 2026-11-30. The client's house number was painted out of the second one
-    // before it was prepared. Demolition, excavation and contaminated-ground
-    // slides are still wanted: add them here when the owner supplies photos.
+    // Both are ECR job photos from the portal. The owner wants only the best
+    // pictures here: a third slide (the taped-off work area) was taken out
+    // on 2026-12-02 as not good enough for the cover. Demolition, excavation
+    // and contaminated-ground slides are wanted once full-size photos exist.
     slides: [
       {
         photo: {
@@ -47,15 +48,6 @@ export const company = {
         },
         caption: 'Asbestos removal',
         word: 'Asbestos',
-      },
-      {
-        photo: {
-          file: 'work-area-set-up.jpg',
-          alt: 'Asbestos work area closed off with barrier tape and a danger sign',
-          focus: '62% 72%',
-        },
-        caption: 'Work area set up',
-        word: 'Set up',
       },
       {
         photo: {
@@ -102,7 +94,7 @@ export const company = {
   gallery: [
     { file: 'asbestos-gable-before.jpg', alt: 'Bonded asbestos sheeting on a garage gable before removal' },
     { file: 'gable-opened-up.jpg', alt: 'Garage gable opened up after the asbestos sheeting was removed' },
-    { file: 'frame-exposed.jpg', alt: 'Timber frame exposed after asbestos gable sheeting was removed' },
+    { file: 'gable-from-inside.jpg', alt: 'Garage gable seen from inside after the asbestos sheeting was removed' },
     { file: 'garage-made-safe.jpg', alt: 'Garage gable covered and made weathertight after removal' },
     { file: 'rooftop-sheeting.jpg', alt: 'Rooftop sealed with plastic sheeting around plant during make-safe works' },
   ] as Photo[],

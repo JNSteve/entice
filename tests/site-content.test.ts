@@ -98,11 +98,26 @@ describe('site content', () => {
       company.abn.confirmed && 'abn',
       company.phone.confirmed && 'phone',
       company.email.confirmed && 'email',
-      ...about.directors.map((d) => d.confirmed && `director:${d.value.name}`),
+      ...about.directors.map((d) => d.confirmed && `director:${d.value.title}`),
       ...about.credentials.map((c) => c.confirmed && `credential:${c.value.label}`),
       ...work.map((w) => w.confirmed && `work:${w.slug}`),
     ].filter(Boolean)
-    // 2026-12-02: the owner gave hello@ecr.com.au as the public email.
-    expect(confirmed).toEqual(['email'])
+    // 2026-12-02: the owner gave hello@ecr.com.au as the public email, then
+    // said the live site must not have blanks: legal name, ABN and phone
+    // from the portal's Settings, the directors by role (no names) and the
+    // two asbestos licences confirmed from the regulator's letters.
+    expect(confirmed).toEqual([
+      'legalName',
+      'abn',
+      'phone',
+      'email',
+      'director:Director, Compliance and Technical',
+      'director:Director, Site Delivery',
+      'director:Director, Operations',
+      'credential:Class A asbestos removal licence',
+      'credential:Class B asbestos removal licence',
+    ])
+    // No director is named in public until the owner says so.
+    expect(about.directors.filter((d) => d.confirmed && d.value.name)).toEqual([])
   })
 })

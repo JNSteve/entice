@@ -96,26 +96,30 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Named people: present only once the owner confirms them. */}
+      {/* The directors, by role. A name shows once the owner has put it
+          back in the content file. */}
       {directors.length > 0 && (
         <Section>
           <Reveal>
-            <SectionHeading eyebrow="Who runs it" title="The directors." />
+            <SectionHeading eyebrow="Who runs it" title="Three working directors." />
           </Reveal>
           <HairlineColumns className="mt-12 lg:mt-16">
             {directors.map((d) => (
               <ColumnText
-                key={d.value.name}
+                key={d.value.title}
+                titleRows
                 title={
                   <span className="flex flex-wrap items-center gap-2">
-                    {d.value.name}
+                    {d.value.name ?? d.value.title}
                     <ClaimTag confirmed={d.confirmed} />
                   </span>
                 }
               >
-                <p className="pb-2 text-sm font-medium text-primary/70">
-                  {d.value.title}
-                </p>
+                {d.value.name && (
+                  <p className="pb-2 text-sm font-medium text-primary/70">
+                    {d.value.title}
+                  </p>
+                )}
                 <p>{d.value.bio}</p>
               </ColumnText>
             ))}
@@ -128,7 +132,7 @@ export default function AboutPage() {
         <Section tone="white">
           <Reveal>
             <SectionHeading
-              eyebrow="Licences and insurances"
+              eyebrow="Licences"
               title="What we hold."
             />
           </Reveal>

@@ -1,6 +1,7 @@
 import { claim, type Claim } from './claims'
 
-export type Director = { name: string; title: string; bio: string }
+/** `name` is null while a director is shown by role only. */
+export type Director = { name: string | null; title: string; bio: string }
 export type Credential = { label: string; detail: string }
 
 export const about: {
@@ -62,33 +63,56 @@ export const about: {
     },
   ],
 
-  // Named people: shown only once the owner confirms each entry.
+  // The three directors, shown by role. Their names (Nick, Jake, Edward, in
+  // this order) are left off until the owner says each is happy to be named
+  // in public: put the name back in `name` then.
   directors: [
-    claim({
-      name: 'Nick',
-      title: 'Director, Compliance and Technical',
-      bio: 'Licensed Asbestos Assessor. Looks after planning, approvals and the management system.',
-    }),
-    claim({
-      name: 'Jake',
-      title: 'Director, Site Delivery',
-      bio: 'Licensed builder and electrician. Runs the work on site.',
-    }),
-    claim({
-      name: 'Edward',
-      title: 'Director, Operations',
-      bio: 'Plant, logistics and scheduling.',
-    }),
+    claim(
+      {
+        name: null,
+        title: 'Director, Compliance and Technical',
+        bio: 'Licensed Asbestos Assessor. Looks after planning, approvals and the management system.',
+      },
+      true
+    ),
+    claim(
+      {
+        name: null,
+        title: 'Director, Site Delivery',
+        bio: 'Licensed builder and electrician. Runs the work on site.',
+      },
+      true
+    ),
+    claim(
+      {
+        name: null,
+        title: 'Director, Operations',
+        bio: 'Plant, logistics and scheduling.',
+      },
+      true
+    ),
   ],
 
-  // Licences, insurances and certification. The details are prompts for the
-  // owner: replace each with the real class, number, state or amount, then
-  // confirm it. None of these render in production as they stand.
+  // Licences, insurances and certification. The two asbestos licences are
+  // confirmed from the regulator's letters (Workplace Health and Safety
+  // Queensland, 2026). The rest are prompts for the owner: replace each with
+  // the real number, state or amount, then confirm it. Unconfirmed ones do
+  // not render in production.
   credentials: [
-    claim({
-      label: 'Asbestos removal licence',
-      detail: 'Class, licence number and state to be supplied',
-    }),
+    claim(
+      {
+        label: 'Class A asbestos removal licence',
+        detail: 'Queensland licence No. 3030484, for friable and bonded asbestos',
+      },
+      true
+    ),
+    claim(
+      {
+        label: 'Class B asbestos removal licence',
+        detail: 'Queensland licence No. 3030450, for bonded asbestos',
+      },
+      true
+    ),
     claim({
       label: 'Demolition licence',
       detail: 'Licence number and state to be supplied',
