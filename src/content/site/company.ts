@@ -4,8 +4,12 @@ import { claim, type Photo } from './claims'
  * The public site's one true origin. Canonical links, the sitemap and the
  * robots file are all built from it, so the vercel.app address never competes
  * with the real domain in search results.
+ *
+ * It is the www address because that is how the owner set the domains up in
+ * Vercel (2026-12-03): www.ecr.com.au serves the site and the bare domain
+ * redirects to it. If that is ever swapped in Vercel, swap it here too.
  */
-export const SITE_URL = 'https://ecr.com.au'
+export const SITE_URL = 'https://www.ecr.com.au'
 
 export const company = {
   name: 'Entice Civil & Remediation',
