@@ -118,14 +118,15 @@ export const services: Service[] = [
     pending: [claim('Removal of underground tanks and pits')],
     forWho:
       'Developers, councils and government agencies, environmental consultants, and owners selling or redeveloping land.',
-    // Supplied by the owner (2026-11-30) from a job worked on before ECR.
-    // It shows the kind of work, not an ECR project: the name on the skip
-    // bin was removed before it was prepared. Do not caption it as an ECR
-    // job or add it to the Our work cards.
+    // A close crop of an ECR job photo, standing in until a contaminated
+    // land photo is supplied (no blank panels on the live site). The
+    // excavator and stockpiles photo that was here was withdrawn by the
+    // owner on 2026-12-03: it came from a sensitive site. Do not use it
+    // again anywhere on the site.
     photo: {
-      file: 'remediation-excavator.jpg',
-      alt: 'Excavator working beside covered soil stockpiles',
-      focus: '17% 70%',
+      file: 'protective-gear.jpg',
+      alt: 'Worker in orange protective coveralls, a respirator and a safety harness',
+      focus: '48% 40%',
     },
   },
   {
