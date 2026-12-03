@@ -17,6 +17,14 @@ export type Slide = {
 }
 
 /**
+ * The counter, caption, arrows and progress bars only appear once the cover
+ * has this many photos. With two they looked thin, so the owner asked for
+ * them to come off for now (2026-12-03); the photos still rotate. They come
+ * back by themselves when a third cover photo is added.
+ */
+const CONTROLS_FROM = 3
+
+/**
  * Full-bleed photo slider for the home page hero. Fills its positioned
  * parent. Cross-fades with a slow push-in, advances on a timer, and can be
  * swiped, stepped with the arrows or the keyboard, and paused.
@@ -40,6 +48,7 @@ export function PhotoSlider({
   const swipeStart = useRef<number | null>(null)
 
   const count = slides.length
+  const showControls = count >= CONTROLS_FROM
   const playing = !reduced && !userPaused && !hovering && count > 1
   const go = (step: number) => setIndex((i) => (i + step + count) % count)
 
@@ -96,7 +105,29 @@ export function PhotoSlider({
         )
       })}
 
+      {/* With too few photos for the full controls, the pictures just rotate.
+          Keyboard and screen reader users still get a way to stop them: this
+          button is invisible until it takes keyboard focus. */}
+      {!showControls && count > 1 && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10 md:bottom-12">
+          <div className="site-shell flex justify-end">
+            <SliderButton
+              label={userPaused ? 'Play the slideshow' : 'Pause the slideshow'}
+              onClick={() => setUserPaused((v) => !v)}
+              className="opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
+            >
+              {userPaused || reduced ? (
+                <PlayIcon aria-hidden className="size-3.5" />
+              ) : (
+                <PauseIcon aria-hidden className="size-3.5" />
+              )}
+            </SliderButton>
+          </div>
+        </div>
+      )}
+
       {/* Controls: bottom right of the content column, clear of the headline. */}
+      {showControls && (
       <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10 md:bottom-12">
       <div className="site-shell flex justify-end">
       <div
@@ -158,6 +189,7 @@ export function PhotoSlider({
       </div>
       </div>
       </div>
+      )}
     </div>
   )
 }
@@ -165,10 +197,12 @@ export function PhotoSlider({
 function SliderButton({
   label,
   onClick,
+  className,
   children,
 }: {
   label: string
   onClick: () => void
+  className?: string
   children: React.ReactNode
 }) {
   return (
@@ -176,7 +210,10 @@ function SliderButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-[#c9a868] hover:bg-[#c9a868] hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
+      className={cn(
+        'inline-flex size-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-[#c9a868] hover:bg-[#c9a868] hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]',
+        className
+      )}
     >
       {children}
     </button>

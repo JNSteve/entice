@@ -43,6 +43,10 @@ export const company = {
     // pictures here: a third slide (the taped-off work area) was taken out
     // on 2026-12-02 as not good enough for the cover. Demolition, excavation
     // and contaminated-ground slides are wanted once full-size photos exist.
+    //
+    // While there are fewer than three slides the slider shows no counter,
+    // caption, arrows or progress bars (owner, 2026-12-03: they looked thin
+    // with two). A third slide brings them back: see photo-slider.tsx.
     slides: [
       {
         photo: {
