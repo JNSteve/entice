@@ -19,6 +19,7 @@ import { JsonLd } from '@/components/site/json-ld'
 import { LongLink } from '@/components/site/long-link'
 import { Reveal } from '@/components/site/motion'
 import { PhotoBand } from '@/components/site/photo-band'
+import { PhotoRow } from '@/components/site/photo-row'
 import { PhotoSlider } from '@/components/site/photo-slider'
 import { PhotoSlot } from '@/components/site/photo-slot'
 import { ServiceStory } from '@/components/site/service-story'
@@ -163,7 +164,8 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Sliding band of site photos. */}
+      {/* Site photos: a still row while there are only a few, the sliding
+          band once there are enough for it to pass without repeating. */}
       <section className="site-section overflow-hidden bg-card">
         <Reveal className="site-shell mb-12 lg:mb-16">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -173,7 +175,11 @@ export default function HomePage() {
             </div>
           </div>
         </Reveal>
-        <PhotoBand photos={company.gallery} />
+        {company.gallery.length >= 6 ? (
+          <PhotoBand photos={company.gallery} />
+        ) : (
+          <PhotoRow photos={company.gallery} />
+        )}
       </section>
 
       {/* Why ECR */}

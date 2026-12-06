@@ -94,17 +94,35 @@ export const company = {
     },
   ],
 
-  // The sliding band of site photos on the home page. No captions: pictures
-  // of crews, plant and finished sites. Six or more reads best; there are
-  // five so far, all ECR job photos from the portal (2026-11-30), four of
-  // them one garage job in order. The house number was painted out of
-  // garage-made-safe.jpg. Only ECR's own jobs belong under this heading.
+  // The few site photos on the home page. No captions. Only ECR's own jobs
+  // belong under this heading.
+  //
+  // Stripped back on the owner's instruction of 2026-12-07: three or four
+  // pictures of the work itself, and none that show a client's house from
+  // outside ("we probably shouldn't be plastering people's houses on our
+  // website"). The garage exteriors that were here came off the site for
+  // that reason; do not put them back. He will add more as jobs are
+  // photographed. Under six photos they sit in a still row; six or more
+  // bring back the sliding band (see home/page.tsx).
   gallery: [
-    { file: 'asbestos-gable-before.jpg', alt: 'Bonded asbestos sheeting on a garage gable before removal' },
-    { file: 'gable-opened-up.jpg', alt: 'Garage gable opened up after the asbestos sheeting was removed' },
-    { file: 'gable-from-inside.jpg', alt: 'Garage gable seen from inside after the asbestos sheeting was removed' },
-    { file: 'garage-made-safe.jpg', alt: 'Garage gable covered and made weathertight after removal' },
-    { file: 'rooftop-sheeting.jpg', alt: 'Rooftop sealed with plastic sheeting around plant during make-safe works' },
+    {
+      file: 'asbestos-removal-roof.jpg',
+      alt: 'Worker in protective coveralls and a harness removing asbestos sheeting from a roof',
+      focus: '62% 45%',
+    },
+    {
+      file: 'rooftop-make-safe.jpg',
+      alt: 'City rooftop sealed with plastic sheeting during make-safe works',
+      focus: '55% 62%',
+    },
+    {
+      file: 'gable-from-inside.jpg',
+      alt: 'Roof space opened up after the asbestos sheeting was removed',
+    },
+    {
+      file: 'rooftop-sheeting.jpg',
+      alt: 'Rooftop sealed with plastic sheeting around plant during make-safe works',
+    },
   ] as Photo[],
 
   areaBlurb:
