@@ -10,6 +10,7 @@ import {
   Section,
   SectionHeading,
 } from '@/components/site/blocks'
+import { CertificationBand } from '@/components/site/certification'
 import { ClaimTag } from '@/components/site/claim-tag'
 import { RouteLine } from '@/components/site/decor'
 import { Reveal, ScrollFill } from '@/components/site/motion'
@@ -151,6 +152,8 @@ export default function AboutPage() {
           </dl>
         </Section>
       )}
+
+      <CertificationBand />
 
       <Section tone="tint">
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">

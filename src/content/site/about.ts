@@ -15,7 +15,7 @@ export const about: {
   intro: [
     'Entice Civil & Remediation, ECR for short, is a head contractor for the jobs that start with a hazard: asbestos in a ceiling, contaminated ground, a building that has to come down before another can go up.',
     'We work for insurers and loss adjusters, builders, property managers, schools, clubs and government. A lot of that work happens in buildings that stay open, so planning, isolation and communication matter as much as the removal itself.',
-    'ECR works under both Queensland and NSW work health and safety law and runs one management system across both.',
+    'ECR works under both Queensland and NSW work health and safety law and runs one management system across both, certified to ISO 9001, ISO 14001 and ISO 45001.',
   ],
 
   // The team's experience. The owner asked for this line (2026-11-30) and
@@ -93,11 +93,12 @@ export const about: {
     ),
   ],
 
-  // Licences, insurances and certification. The two asbestos licences are
-  // confirmed from the regulator's letters (Workplace Health and Safety
-  // Queensland, 2026). The rest are prompts for the owner: replace each with
-  // the real number, state or amount, then confirm it. Unconfirmed ones do
-  // not render in production.
+  // Licences and insurances. The two asbestos licences are confirmed from
+  // the regulator's letters (Workplace Health and Safety Queensland, 2026).
+  // The rest are prompts for the owner: replace each with the real number,
+  // state or amount, then confirm it. Unconfirmed ones do not render in
+  // production. The ISO certification has its own file (certification.ts)
+  // and its own band on the site, so it is not repeated in this list.
   credentials: [
     claim(
       {
@@ -128,10 +129,6 @@ export const about: {
     claim({
       label: 'Workers compensation',
       detail: 'Queensland and NSW policies to be confirmed',
-    }),
-    claim({
-      label: 'Management system',
-      detail: 'Certification status and standards to be supplied',
     }),
   ],
 }

@@ -13,6 +13,7 @@ import {
   Section,
   SectionHeading,
 } from '@/components/site/blocks'
+import { CertificationBand } from '@/components/site/certification'
 import { ClaimTag } from '@/components/site/claim-tag'
 import { RouteLine } from '@/components/site/decor'
 import { JsonLd } from '@/components/site/json-ld'
@@ -30,9 +31,10 @@ import { StandaloneRedirect } from '@/components/site/standalone-redirect'
 // anyone who is not signed in (src/lib/site-routing.ts), so `/` is canonical.
 //
 // Layout: a full-screen photo slider behind the headline, four ways in, the
-// services as a pinned scroll story, a sliding band of site photos, then the
-// reasons, the work rail (once jobs are confirmed), the service area and the
-// call to action. Blocks slide in and out as they are scrolled past.
+// services as a pinned scroll story, the site photos, then the reasons, the
+// ISO certification band, the work rail (once jobs are confirmed), the service
+// area and the call to action. Blocks slide in and out as they are scrolled
+// past.
 
 export const metadata: Metadata = {
   title: { absolute: `${company.name} | ${company.tagline}` },
@@ -199,6 +201,9 @@ export default function HomePage() {
           ))}
         </HairlineColumns>
       </Section>
+
+      {/* ISO 9001, 14001 and 45001: the proof behind the reasons above. */}
+      <CertificationBand />
 
       {/* Recent jobs: a rail of cards. Exists only when a card may be shown. */}
       {featured.length > 0 && (

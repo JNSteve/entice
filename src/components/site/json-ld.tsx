@@ -1,3 +1,4 @@
+import { certification } from '@/content/site/certification'
 import { SITE_URL, company } from '@/content/site/company'
 import { services } from '@/content/site/services'
 
@@ -23,6 +24,16 @@ export function JsonLd() {
   if (company.phone.confirmed) data.telephone = company.phone.value.tel
   if (company.email.confirmed) data.email = company.email.value
   if (company.abn.confirmed) data.taxID = company.abn.value
+  if (certification.confirmed) {
+    const cert = certification.value
+    data.hasCredential = cert.standards.map((s) => ({
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certification',
+      name: `ISO ${s.number}:${s.edition} ${s.formal}`,
+      identifier: s.certificate,
+      recognizedBy: { '@type': 'Organization', name: cert.body },
+    }))
+  }
 
   return (
     <script
