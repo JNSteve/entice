@@ -13,7 +13,7 @@ import {
   Section,
   SectionHeading,
 } from '@/components/site/blocks'
-import { CertificationBand } from '@/components/site/certification'
+import { CertificationBand, CertificationLine } from '@/components/site/certification'
 import { ClaimTag } from '@/components/site/claim-tag'
 import { RouteLine } from '@/components/site/decor'
 import { JsonLd } from '@/components/site/json-ld'
@@ -108,6 +108,11 @@ export default function HomePage() {
             </p>
             <div className="site-rise pt-1" style={rise(460)}>
               <ContactButtons onNavy />
+            </div>
+            {/* The ISO certification in one line; the full band is further
+                down the page and this links to it. */}
+            <div className="site-rise" style={rise(580)}>
+              <CertificationLine />
             </div>
           </div>
         </div>

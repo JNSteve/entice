@@ -79,3 +79,29 @@ export function CertificationBand() {
     </Section>
   )
 }
+
+/**
+ * The certification in one line, for the cover of the home page: most
+ * visitors never reach the band further down. It is a link to that band.
+ * Written for a navy or photo background.
+ */
+export function CertificationLine() {
+  const cert = shown(certification)
+  if (!cert) return null
+
+  // "ISO 9001, ISO 14001 and ISO 45001". The non-breaking space keeps each
+  // "ISO" with its number when the line wraps on a phone.
+  const names = cert.standards.map((s) => `ISO\u00a0${s.number}`)
+  const list = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+
+  return (
+    <a
+      href="#certification"
+      className="-my-2 inline-flex items-start gap-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
+    >
+      {/* mt-1: level with the first line of words when they wrap. */}
+      <span aria-hidden className="mt-1 size-2 shrink-0 bg-[#c9a868]" />
+      <span className="text-balance">{`Certified to ${list}`}</span>
+    </a>
+  )
+}
