@@ -158,7 +158,7 @@ export default function HomePage() {
               name: service.name,
               short: service.short,
               href: `/services#${service.slug}`,
-              node: (
+              node: service.photo && (
                 <PhotoSlot
                   photo={service.photo}
                   ratio="aspect-[16/10]"

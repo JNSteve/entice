@@ -77,7 +77,7 @@ describe('site content', () => {
     const photos = [
       ...company.hero.slides.map((s) => s.photo),
       ...company.gallery,
-      ...services.map((s) => s.photo),
+      ...services.flatMap((s) => (s.photo ? [s.photo] : [])),
       ...work.map((w) => w.photo),
     ]
     expect(photos.filter((p) => p.alt.trim() === '')).toEqual([])

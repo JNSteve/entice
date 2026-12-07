@@ -10,7 +10,10 @@ export type StoryItem = {
   name: string
   short: string
   href: string
-  /** The picture, rendered by the server (a PhotoSlot). */
+  /**
+   * The picture, rendered by the server (a PhotoSlot). Null for a service
+   * with no photo: its block is then words only, under a ruled line.
+   */
   node: React.ReactNode
 }
 
@@ -94,9 +97,19 @@ export function ServiceStory({ items }: { items: StoryItem[] }) {
             }}
             className="flex scroll-mt-28 flex-col gap-8"
           >
-            <Reveal from={i % 2 === 0 ? 'right' : 'left'}>{item.node}</Reveal>
-            <Reveal delay={120}>
-              <div className="flex flex-col gap-4">
+            {item.node && (
+              <Reveal from={i % 2 === 0 ? 'right' : 'left'}>{item.node}</Reveal>
+            )}
+            <Reveal delay={item.node ? 120 : 0}>
+              <div
+                className={cn(
+                  'flex flex-col gap-4',
+                  // No picture: a ruled line and the gold square open the
+                  // block instead, so it reads as a block of its own.
+                  !item.node && 'border-t border-border pt-8'
+                )}
+              >
+                {!item.node && <span aria-hidden className="mb-1 size-2 bg-[#c9a868]" />}
                 <h3 className="site-h3 text-primary lg:text-[2rem] lg:leading-[1.15]">
                   {item.name}
                 </h3>

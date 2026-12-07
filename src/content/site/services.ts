@@ -19,7 +19,12 @@ export type Service = {
   /** Specific items held back until the owner confirms ECR does them. */
   pending: Claim[]
   forWho: string
-  photo: Photo
+  /**
+   * A photo of this kind of work, or null. A service with no photo shows its
+   * words only: no stand-in panel and no picture of some other kind of work
+   * (owner, 2026-12-07: "no pic is better than a non relevant pic").
+   */
+  photo: Photo | null
 }
 
 export const services: Service[] = [
@@ -66,13 +71,10 @@ export const services: Service[] = [
     pending: [],
     forWho:
       'Builders and developers, insurers managing damaged buildings, and owners clearing a site.',
-    // An ECR job photo standing in until a demolition photo is supplied
-    // (owner, 2026-12-02: no blank panels on the live site).
-    photo: {
-      file: 'frame-exposed.jpg',
-      alt: 'Garage gable stripped back to its timber frame',
-      focus: '60% 50%',
-    },
+    // No photo, words only (owner, 2026-12-07). A garage frame stood in here
+    // and he said it "is not even a demo strip photo". Wait for a real
+    // demolition or strip-out photo from him; do not put a stand-in back.
+    photo: null,
   },
   {
     slug: 'civil',
@@ -118,16 +120,11 @@ export const services: Service[] = [
     pending: [claim('Removal of underground tanks and pits')],
     forWho:
       'Developers, councils and government agencies, environmental consultants, and owners selling or redeveloping land.',
-    // A close crop of an ECR job photo, standing in until a contaminated
-    // land photo is supplied (no blank panels on the live site). The
-    // excavator and stockpiles photo that was here was withdrawn by the
-    // owner on 2026-12-03: it came from a sensitive site. Do not use it
-    // again anywhere on the site.
-    photo: {
-      file: 'protective-gear.jpg',
-      alt: 'Worker in orange protective coveralls, a respirator and a safety harness',
-      focus: '48% 40%',
-    },
+    // No photo, words only (owner, 2026-12-07). Wait for a real contaminated
+    // land photo from him; do not put a stand-in back. The excavator and
+    // stockpiles photo that was once here was withdrawn on 2026-12-03: it
+    // came from a sensitive site. Do not use it again anywhere on the site.
+    photo: null,
   },
   {
     slug: 'hazmat',
