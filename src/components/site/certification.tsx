@@ -1,16 +1,56 @@
+import Image from 'next/image'
 import { certification } from '@/content/site/certification'
 import { shown } from '@/content/site/claims'
 import { HairlineColumns, Section, SectionHeading } from './blocks'
+import { cn } from '@/lib/utils'
 import { ClaimTag } from './claim-tag'
 import { LongLink } from './long-link'
 import { Reveal } from './motion'
 
 /**
+ * The certifier's three Q-Marks on a white plate. They are always on white
+ * (their lettering is black) and never altered: see the rules in
+ * src/content/site/certification.ts. The plate shrinks with its container, so
+ * the marks stay in one row on any phone.
+ */
+export function CertificationMarks({
+  compact = false,
+  className,
+}: {
+  /** The small plate for the footer. */
+  compact?: boolean
+  className?: string
+}) {
+  const cert = shown(certification)
+  if (!cert) return null
+  return (
+    <ul
+      className={cn(
+        'grid w-full grid-cols-3 rounded-lg bg-white',
+        compact ? 'max-w-[17rem] gap-3 p-3' : 'max-w-[26rem] gap-4 p-4 sm:gap-5 sm:p-5',
+        className
+      )}
+    >
+      {cert.standards.map((s) => (
+        <li key={s.number}>
+          <Image
+            src={`/site/marks/${s.mark}`}
+            alt={`ISO ${s.number} certified, ${cert.body}`}
+            width={1000}
+            height={1000}
+            sizes={compact ? '80px' : '(min-width: 640px) 112px, 30vw'}
+            className="h-auto w-full"
+          />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
  * The ISO certification band: the three standards in large figures, what each
- * one means for a client, who certified them and where to check.
- *
- * Words only. The ISO logo may not be used, and the certifier's marks need its
- * own artwork (see src/content/site/certification.ts).
+ * one means for a client, the certifier's marks, who certified them and where
+ * to check.
  */
 export function CertificationBand() {
   const cert = shown(certification)
@@ -18,10 +58,17 @@ export function CertificationBand() {
 
   return (
     <Section id="certification" tone="navy">
-      <Reveal>
-        <SectionHeading onNavy eyebrow={cert.eyebrow} title={cert.title} lead={cert.lead} />
-        <ClaimTag confirmed={certification.confirmed} className="mt-4" />
-      </Reveal>
+      {/* The marks sit beside the heading once there is room for both
+          (xl), and under it before that. */}
+      <div className="flex flex-col gap-10 xl:flex-row xl:items-end xl:justify-between xl:gap-20">
+        <Reveal>
+          <SectionHeading onNavy eyebrow={cert.eyebrow} title={cert.title} lead={cert.lead} />
+          <ClaimTag confirmed={certification.confirmed} className="mt-4" />
+        </Reveal>
+        <Reveal from="right" delay={120} className="xl:w-[26rem] xl:shrink-0">
+          <CertificationMarks />
+        </Reveal>
+      </div>
 
       <HairlineColumns onNavy className="mt-12 lg:mt-16">
         {cert.standards.map((s) => (

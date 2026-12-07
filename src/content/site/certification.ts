@@ -12,6 +12,8 @@ export type Standard = {
   /** Its full name on the certificate. */
   formal: string
   certificate: string
+  /** Equal Assurance's Q-Mark for this standard, in public/site/marks/. */
+  mark: string
   /** What it means for a client, in a sentence or two. */
   meaning: string
 }
@@ -30,10 +32,14 @@ export type Standard = {
  * Wording rules:
  * - Say "certified to ISO 9001" (or "ISO 9001 certified"), never "ISO
  *   certified": ISO writes the standards and certifies nobody.
- * - Do not use the ISO logo. Equal Assurance's Q-Mark and the JAS-ANZ symbol
- *   may only go on the site from the artwork Equal Assurance supplies and
- *   under its rules for the marks; until the owner has that, the site names
- *   them in words only.
+ * - Do not use the ISO logo.
+ * - The three Q-Marks in public/site/marks/ are Equal Assurance's own
+ *   artwork, as sent to ECR (the owner asked for them on the site on
+ *   2026-12-07). They are the files as supplied: do not redraw, recolour,
+ *   crop or stretch them, and always show them on white, because their
+ *   lettering is black. Each mark is for its own standard only.
+ * - The JAS-ANZ symbol is not used: ECR has no artwork for it and it has
+ *   its own rules. The site names JAS-ANZ in words.
  * - `scope` is the scope on the certificates, word for word (it ends a
  *   sentence on the site, so it has no capital or full stop here). Do not
  *   widen it.
@@ -56,6 +62,7 @@ export const certification = claim(
         short: 'Quality',
         formal: 'Quality management systems',
         certificate: 'ECRQ01-CCCQ01',
+        mark: 'q-mark-iso-9001.png',
         meaning:
           'Every job is planned, checked and recorded the same way. When something goes wrong we find the cause, fix it and change the system so it stays fixed.',
       },
@@ -66,6 +73,7 @@ export const certification = claim(
         short: 'Environment',
         formal: 'Environmental management systems',
         certificate: 'ECRQ01-CCEE01',
+        mark: 'q-mark-iso-14001.png',
         meaning:
           'Dust, run-off, noise and waste are planned for before work starts. Asbestos and regulated waste is tracked to a licensed facility.',
       },
@@ -76,6 +84,7 @@ export const certification = claim(
         short: 'Safety',
         formal: 'Occupational health and safety management systems',
         certificate: 'ECRQ01-CCWW01',
+        mark: 'q-mark-iso-45001.png',
         meaning:
           'Hazards are identified and controlled before each task. The crew signs on to the plan and every shift opens with a pre-start.',
       },

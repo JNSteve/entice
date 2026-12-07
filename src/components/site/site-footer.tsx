@@ -6,6 +6,7 @@ import { about } from '@/content/site/about'
 import { certification } from '@/content/site/certification'
 import { navLinks } from '@/content/site/nav'
 import { shown, visible } from '@/content/site/claims'
+import { CertificationMarks } from './certification'
 import { ClaimTag } from './claim-tag'
 
 // py-1.5 gives each link a fair tap height; the lists use a small gap to match.
@@ -85,50 +86,56 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* ISO certification, on every page. Words only: see
-          src/content/site/certification.ts for why there are no logos. */}
+      {/* ISO certification, on every page: the three standards in words,
+          the certifier and its register on the left, the certifier's marks
+          on the right. The rules for the marks are in
+          src/content/site/certification.ts. */}
       {cert && (
         <div className="border-t border-white/10">
-          <div className="site-shell flex flex-col gap-6 py-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <div>
-              <Heading>
-                <span className="flex flex-wrap items-center gap-2">
-                  Certified management system
-                  <ClaimTag confirmed={certification.confirmed} />
-                </span>
-              </Heading>
-              {/* One row on any phone from 360px wide; on a narrower one the
-                  third wraps under the first rather than running off. */}
-              <ul className="flex flex-wrap gap-x-5 gap-y-4 pt-1 sm:gap-x-10">
-                {cert.standards.map((s) => (
-                  <li
-                    key={s.number}
-                    className="flex flex-col gap-1 border-l-2 border-[#c9a868] pl-3"
-                  >
-                    <span className="whitespace-nowrap text-base font-semibold leading-tight text-white sm:text-xl">
-                      {`ISO ${s.number}`}
-                    </span>
-                    <span className="text-xs leading-tight text-white/60">{s.short}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col items-start gap-1 text-xs leading-relaxed text-white/60 lg:items-end lg:text-right">
-              <p>
+          <div className="site-shell flex flex-col gap-8 py-8 md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-16">
+            <div className="flex flex-col gap-5">
+              <div>
+                <Heading>
+                  <span className="flex flex-wrap items-center gap-2">
+                    Certified management system
+                    <ClaimTag confirmed={certification.confirmed} />
+                  </span>
+                </Heading>
+                {/* One row on any phone from 360px wide; on a narrower one the
+                    third wraps under the first rather than running off. The
+                    gap stays small until lg so the three also fit beside the
+                    marks on a tablet. */}
+                <ul className="flex flex-wrap gap-x-5 gap-y-4 pt-1 sm:gap-x-6 lg:gap-x-10">
+                  {cert.standards.map((s) => (
+                    <li
+                      key={s.number}
+                      className="flex flex-col gap-1 border-l-2 border-[#c9a868] pl-3"
+                    >
+                      <span className="whitespace-nowrap text-base font-semibold leading-tight text-white sm:text-xl">
+                        {`ISO ${s.number}`}
+                      </span>
+                      <span className="text-xs leading-tight text-white/60">{s.short}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="text-xs leading-relaxed text-white/60">
                 {`Certified by ${cert.body}, a certification body accredited by `}
                 {/* Never break the name at its hyphen. */}
-                <span className="whitespace-nowrap">{cert.accreditation}</span>.
+                <span className="whitespace-nowrap">{cert.accreditation}</span>
+                {'. '}
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-1.5 font-semibold whitespace-nowrap text-white/80 underline decoration-[#c9a868] underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
+                >
+                  Verify the certificates
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </p>
-              <a
-                href={cert.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="-mb-1.5 py-1.5 font-semibold text-white/80 underline decoration-[#c9a868] underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a868]"
-              >
-                Verify the certificates
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
             </div>
+            <CertificationMarks compact className="md:shrink-0" />
           </div>
         </div>
       )}
