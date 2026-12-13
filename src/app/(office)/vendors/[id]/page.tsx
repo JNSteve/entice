@@ -26,6 +26,8 @@ import { COMPLIANCE_DOC_KIND_LABELS, type ComplianceDocKind } from '@/lib/zod'
 import { fmtDate, aud } from '@/lib/format'
 import { expiryColour } from '@/lib/compliance'
 import { todayAU } from '@/lib/tz'
+import { SupplierPanel } from '@/components/subbies/SupplierPanel'
+import { companyLabels, type CompanyKind } from '@/lib/subbies'
 
 export default async function VendorDetailPage({
   params,
@@ -48,7 +50,7 @@ export default async function VendorDetailPage({
     supabase.from('vendors').select('*').eq('id', id).single(),
     supabase
       .from('vendor_compliance_docs')
-      .select('id, vendor_id, kind, reference, expiry_date')
+      .select('*')
       .eq('vendor_id', id)
       .order('expiry_date', { ascending: true }),
     supabase
@@ -199,6 +201,8 @@ export default async function VendorDetailPage({
         </dl>
       </section>
 
+      <SupplierPanel vendor={id} archived={vendor.archived} email={vendor.email} />
+
       {/* Compliance documents */}
       <section>
         <div className="mb-3 flex items-center justify-between">
@@ -220,7 +224,7 @@ export default async function VendorDetailPage({
                 {complianceDocs.map((doc) => (
                   <TableRow key={doc.id}>
                     <TableCell className="font-medium">
-                      {COMPLIANCE_DOC_KIND_LABELS[
+                      {companyLabels[doc.subbie_kind as CompanyKind] ?? COMPLIANCE_DOC_KIND_LABELS[
                         doc.kind as ComplianceDocKind
                       ] ?? doc.kind}
                     </TableCell>

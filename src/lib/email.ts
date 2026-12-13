@@ -21,6 +21,8 @@ import { todayAU } from '@/lib/tz'
 // ─── Template keys ───────────────────────────────────────────────────────────
 
 export const EMAIL_TEMPLATES = [
+  'subbie_invite',
+  'office_subbie_submission',
   'office_new_message',
   'office_new_request',
   'office_new_upload',
@@ -41,6 +43,8 @@ export const EMAIL_TEMPLATES = [
 export type EmailTemplate = (typeof EMAIL_TEMPLATES)[number]
 
 export const EMAIL_TEMPLATE_LABELS: Record<EmailTemplate, string> = {
+  subbie_invite: 'Subcontractor onboarding link',
+  office_subbie_submission: 'Office alert - subcontractor paperwork',
   office_new_message: 'Office alert — new client message',
   office_new_request: 'Office alert — new work request',
   office_new_upload: 'Office alert — client filed a document',

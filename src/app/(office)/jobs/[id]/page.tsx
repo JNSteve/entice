@@ -12,6 +12,7 @@ import { ChecklistSection } from './checklist-section'
 import { WorkLogSection } from './work-log-section'
 import { SignoffRegister } from '@/components/signoffs/SignoffRegister'
 import { SiteDaysRecent } from '@/components/site-days/SiteDaysRecent'
+import { SubbiesCard } from '@/components/subbies/SubbieCards'
 import { PnlPanel } from '@/components/pnl/PnlPanel'
 import { loadPnl, type PnlData } from '@/lib/pnl-queries'
 import { InvoiceSection, type JobInvoiceRow } from './invoice-section'
@@ -502,6 +503,8 @@ export default async function JobDetailPage({
           canCreateCost={canSeeCosts}
         />
       </section>
+
+      <SubbiesCard kind="job" id={job.id} manage={canSeeCosts} />
 
       {/* Job records — the SMS-02 job folder; edits admin/office only */}
       <div className="border-t" />

@@ -12,6 +12,7 @@ import {
   subDays,
 } from 'date-fns'
 import { requireRole } from '@/lib/auth'
+import { SubbieDashboard } from '@/components/subbies/SubbieCards'
 import { createClient } from '@/lib/supabase/server'
 import { nowAU, todayAU } from '@/lib/tz'
 import { isBackupStale } from '@/lib/backup'
@@ -1544,6 +1545,7 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {showMoney && (
           <>
+            <SubbieDashboard />
             <MarginsPanel data={margins ?? null} />
             <PortalActivityCard data={portalActivity ?? null} />
             <PortalEngagementCard data={portalEngagement ?? null} />

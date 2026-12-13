@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 import { runDailyDigests } from '@/lib/notify'
 import { runXeroSync } from '@/lib/xero/pull'
 import { buildYesterdayDrafts } from '@/lib/signoff-build'
+import { cleanSubbieUploads } from '@/lib/subbie-server'
 
 export const runtime = 'nodejs'
 export const maxDuration = 300
@@ -56,6 +57,7 @@ export async function GET(request: Request) {
   }
 
   try {
+    await cleanSubbieUploads(admin).catch(() => console.error('[notify] subbie upload cleanup failed'))
     const result = await runDailyDigests(admin)
     // Xero nightly pull rides this cron (Vercel Hobby allows two crons; both
     // are used). runXeroSync returns { skipped } when nothing is connected.

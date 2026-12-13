@@ -17,6 +17,7 @@ import { round2, lineTotal } from '@/lib/money'
 import { aud, fmtDate, pct } from '@/lib/format'
 import { nowAU } from '@/lib/tz'
 import { MobilisationCard, type MobilisationItem } from './mobilisation-card'
+import { SubbiesCard } from '@/components/subbies/SubbieCards'
 import { RetentionCard, type RetentionEntry } from './retention-card'
 
 /** Claim day of the current month if not yet passed, otherwise next month. */
@@ -279,6 +280,7 @@ export default async function ProjectOverviewPage({
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {/* Mobilisation — first thing seen on a fresh project (supervisor-visible) */}
       <MobilisationCard projectId={id} items={mobilisationItems} />
+      <SubbiesCard kind="project" id={id} manage={showMoney} />
       {showMoney && (
         <>
           {/* Adjusted contract sum */}

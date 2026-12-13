@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/PageHeader'
 import { VendorsTable } from './vendors-table'
 import { NewVendorDialog } from './vendor-dialogs'
+import { AgreementSettings } from '@/components/subbies/SupplierPanel'
 
 export default async function VendorsPage() {
   await requireRole('admin', 'office')
@@ -55,6 +56,7 @@ export default async function VendorsPage() {
         description="Manage subcontractors and suppliers."
         actions={canCreate ? <NewVendorDialog /> : undefined}
       />
+      <AgreementSettings />
       <VendorsTable rows={rows} />
     </div>
   )
