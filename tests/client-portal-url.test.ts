@@ -61,7 +61,7 @@ test('a deep link keeps its path inside the portal', () => {
 test('issuing a link from the vercel address returns an ECR link', async () => {
   m.rows.client_links = { id: 'link-1' }
 
-  const result = await createClientLink({ client_id: ID, label: 'Test', origin: VERCEL })
+  const result = await createClientLink({ client_id: ID, label: 'Test', site_ids: null })
 
   expect(result).toMatchObject({
     url: expect.stringMatching(/^https:\/\/www\.ecr\.com\.au\/portal\/[\w-]{32}$/),

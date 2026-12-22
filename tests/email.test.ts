@@ -183,16 +183,16 @@ describe('pickLiveLink', () => {
   }
 
   it('prefers the requested link when it is still live', () => {
-    expect(pickLiveLink([revoked, live], 'a')?.id).toBe('a')
+    expect(pickLiveLink([revoked, live], null, 'a')?.id).toBe('a')
   })
 
   it('falls back to the first live link when the preferred one is dead', () => {
-    expect(pickLiveLink([revoked, live], 'b')?.id).toBe('a')
+    expect(pickLiveLink([revoked, live], null, 'b')?.id).toBe('a')
   })
 
   it('returns null when no link is live', () => {
-    expect(pickLiveLink([revoked])).toBe(null)
-    expect(pickLiveLink([])).toBe(null)
+    expect(pickLiveLink([revoked], null)).toBe(null)
+    expect(pickLiveLink([], null)).toBe(null)
   })
 })
 

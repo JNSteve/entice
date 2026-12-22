@@ -23,11 +23,18 @@ import { toDocCompany, type SettingsRow } from './build-quote-pdf'
 export async function buildComplianceReportResponse(
   supabase: SupabaseClient,
   clientId: string,
-  opts: { watermark?: string | null } = {}
+  /** `siteIds`: only these sites (a restricted portal link); null = all. */
+  opts: { watermark?: string | null; siteIds?: string[] | null } = {}
 ): Promise<Response> {
   const today = todayAU()
   const horizon30 = dateAU(30)
   const horizon90 = dateAU(90)
+
+  let sitesQuery = supabase
+    .from('sites')
+    .select('id, name, address, suburb, state, postcode')
+    .eq('client_id', clientId)
+  if (opts.siteIds) sitesQuery = sitesQuery.in('id', opts.siteIds)
 
   const [{ data: client }, { data: sites }, { data: settings }] =
     await Promise.all([
@@ -37,11 +44,7 @@ export async function buildComplianceReportResponse(
         .eq('id', clientId)
         .eq('archived', false)
         .single(),
-      supabase
-        .from('sites')
-        .select('id, name, address, suburb, state, postcode')
-        .eq('client_id', clientId)
-        .order('name'),
+      sitesQuery.order('name'),
       supabase
         .from('settings')
         .select('company_name, abn, address, phone, email, logo_path')

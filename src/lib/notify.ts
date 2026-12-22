@@ -34,7 +34,9 @@ import {
 } from '@/lib/portal-interactions'
 import {
   isClientLinkActive,
+  linkCoversSite,
   PROPERTY_COMPLIANCE_KIND_LABELS,
+  type ClientLinkSites,
   type PropertyComplianceKind,
 } from '@/lib/portal'
 import { clientPortalUrl } from '@/lib/client-portal-url'
@@ -65,7 +67,7 @@ export function primaryContactEmail(contacts: ContactRow[]): string | null {
   return withEmail?.email?.trim() ?? null
 }
 
-type LinkRow = {
+type LinkRow = ClientLinkSites & {
   id: string
   token: string
   revoked_at: string | null
@@ -73,12 +75,18 @@ type LinkRow = {
   notifications_enabled?: boolean
 }
 
-/** The live link to deep-link a client email to (prefer `preferredId`). */
+/**
+ * The live link to deep-link a client email to (prefer `preferredId`). Only a
+ * link that shows `siteId` will do; register poster links are never emailed.
+ */
 export function pickLiveLink(
   links: LinkRow[],
+  siteId: string | null,
   preferredId?: string | null
 ): LinkRow | null {
-  const live = links.filter((l) => isClientLinkActive(l))
+  const live = links.filter(
+    (l) => isClientLinkActive(l) && l.scope !== 'register' && linkCoversSite(l, siteId)
+  )
   if (live.length === 0) return null
   return live.find((l) => l.id === preferredId) ?? live[0]
 }
@@ -328,7 +336,7 @@ export async function notifyClientRequestStatus(input: {
           .order('name'),
         supabase
           .from('client_links')
-          .select('id, token, revoked_at, expires_at')
+          .select('id, token, revoked_at, expires_at, scope, site_id, site_ids')
           .eq('client_id', request.client_id)
           .order('created_at', { ascending: false }),
         supabase.from('settings').select('company_name').eq('id', 1).single(),
@@ -336,7 +344,11 @@ export async function notifyClientRequestStatus(input: {
 
     const statusLabel =
       REQUEST_STATUS_LABELS[input.status as RequestStatus] ?? input.status
-    const link = pickLiveLink((links ?? []) as LinkRow[], request.client_link_id)
+    const link = pickLiveLink(
+      (links ?? []) as LinkRow[],
+      request.site_id,
+      request.client_link_id
+    )
     const portalUrl = link
       ? clientPortalUrl(link.token, `/sites/${request.site_id}?tab=requests`)
       : null
@@ -396,7 +408,7 @@ export async function notifyClientInvoiceSent(input: {
           .order('name'),
         supabase
           .from('client_links')
-          .select('id, token, revoked_at, expires_at, show_financials')
+          .select('id, token, revoked_at, expires_at, show_financials, scope, site_id, site_ids')
           .eq('client_id', invoice.client_id)
           .order('created_at', { ascending: false }),
         supabase.from('settings').select('company_name').eq('id', 1).single(),
@@ -404,7 +416,10 @@ export async function notifyClientInvoiceSent(input: {
 
     // Only deep-link when a live link actually shows billing.
     const liveLinks = ((links ?? []) as (LinkRow & { show_financials?: boolean })[]).filter(
-      (l) => isClientLinkActive(l) && l.show_financials
+      (l) =>
+        isClientLinkActive(l) &&
+        l.show_financials &&
+        linkCoversSite(l, jobRel?.site_id ?? null)
     )
     const link = liveLinks[0] ?? null
     const portalUrl =
@@ -446,7 +461,7 @@ export async function notifyClientQuoteSent(input: { quoteId: string }): Promise
     const supabase = await createClient()
     const { data: quote } = await supabase
       .from('quotes')
-      .select('id, number, title, client_id')
+      .select('id, number, title, client_id, site_id')
       .eq('id', input.quoteId)
       .single()
     if (!quote) return
@@ -455,14 +470,14 @@ export async function notifyClientQuoteSent(input: { quoteId: string }): Promise
       supabase.from('contacts').select('name, email').eq('client_id', quote.client_id).order('name'),
       supabase
         .from('client_links')
-        .select('id, token, revoked_at, expires_at')
+        .select('id, token, revoked_at, expires_at, scope, site_id, site_ids')
         .eq('client_id', quote.client_id)
         .eq('scope', 'full')
         .order('created_at', { ascending: false }),
       supabase.from('settings').select('company_name').eq('id', 1).single(),
     ])
 
-    const link = pickLiveLink((links ?? []) as LinkRow[])
+    const link = pickLiveLink((links ?? []) as LinkRow[], quote.site_id)
     const portalUrl = link
       ? clientPortalUrl(link.token, `/approvals/quote/${quote.id}`)
       : null
@@ -498,15 +513,15 @@ export async function notifyClientSignoffReleased(input: { signoffId: string }):
     const supabase = await createClient()
     const { data: signoff } = await supabase
       .from('daily_signoffs')
-      .select('id, date, version, jobs(number, title, client_id), projects(number, name, client_id)')
+      .select('id, date, version, jobs(number, title, client_id, site_id), projects(number, name, client_id, site_id)')
       .eq('id', input.signoffId)
       .single()
     if (!signoff) return
     const job = (Array.isArray(signoff.jobs) ? signoff.jobs[0] : signoff.jobs) as
-      | { number: string; title: string; client_id: string }
+      | { number: string; title: string; client_id: string; site_id: string | null }
       | null
     const project = (Array.isArray(signoff.projects) ? signoff.projects[0] : signoff.projects) as
-      | { number: string; name: string; client_id: string }
+      | { number: string; name: string; client_id: string; site_id: string | null }
       | null
     const clientId = job?.client_id ?? project?.client_id
     if (!clientId) return
@@ -516,14 +531,17 @@ export async function notifyClientSignoffReleased(input: { signoffId: string }):
       supabase.from('contacts').select('name, email').eq('client_id', clientId).order('name'),
       supabase
         .from('client_links')
-        .select('id, token, revoked_at, expires_at')
+        .select('id, token, revoked_at, expires_at, scope, site_id, site_ids')
         .eq('client_id', clientId)
         .eq('scope', 'full')
         .order('created_at', { ascending: false }),
       supabase.from('settings').select('company_name').eq('id', 1).single(),
     ])
 
-    const link = pickLiveLink((links ?? []) as LinkRow[])
+    const link = pickLiveLink(
+      (links ?? []) as LinkRow[],
+      job?.site_id ?? project?.site_id ?? null
+    )
     const portalUrl = link ? clientPortalUrl(link.token, `/signoffs/${signoff.id}`) : null
     const company = settings?.company_name ?? 'Entice'
     const day = fmtDate(signoff.date as string)
@@ -633,14 +651,14 @@ export async function notifyClientMessageReply(input: {
         .order('name'),
       supabase
         .from('client_links')
-        .select('id, token, revoked_at, expires_at')
+        .select('id, token, revoked_at, expires_at, scope, site_id, site_ids')
         .eq('client_id', input.clientId)
         .order('created_at', { ascending: false }),
       supabase.from('settings').select('company_name').eq('id', 1).single(),
     ])
     if (!client) return
 
-    const link = pickLiveLink((links ?? []) as LinkRow[])
+    const link = pickLiveLink((links ?? []) as LinkRow[], input.siteId)
     const portalUrl = link
       ? clientPortalUrl(link.token, `/sites/${input.siteId}?tab=messages`)
       : null
@@ -708,6 +726,7 @@ export async function syncRequestsForQuote(
 // ─── Daily digests (cron) ────────────────────────────────────────────────────
 
 type DigestItem = {
+  siteId?: string
   siteName: string
   clientId: string
   title: string
@@ -801,7 +820,7 @@ export async function runDailyDigests(admin: SupabaseClient): Promise<DigestRunR
         .lte('review_due', horizon),
       admin
         .from('client_links')
-        .select('id, client_id, token, revoked_at, expires_at, notifications_enabled')
+        .select('id, client_id, token, revoked_at, expires_at, notifications_enabled, scope, site_id, site_ids')
         .order('created_at', { ascending: false }),
     ])
   const companyName = settings?.company_name ?? 'Entice'
@@ -817,6 +836,7 @@ export async function runDailyDigests(admin: SupabaseClient): Promise<DigestRunR
     } | null
     if (!site) continue
     const item: DigestItem = {
+      siteId: site.id,
       siteName: site.name,
       clientId: site.client_id,
       title: row.title as string,
@@ -848,7 +868,8 @@ export async function runDailyDigests(admin: SupabaseClient): Promise<DigestRunR
         ])
       : [{ data: [] }, { data: [] }]
 
-  for (const [clientId, items] of itemsByClient) {
+  for (const [clientId, dueForClient] of itemsByClient) {
+    let items = dueForClient
     const client = (clients ?? []).find((c) => c.id === clientId)
     if (!client || client.archived) continue
     const clientName = client.name as string
@@ -860,8 +881,18 @@ export async function runDailyDigests(admin: SupabaseClient): Promise<DigestRunR
         result.clients.push({ client: clientName, items: items.length, outcome: 'no_live_link' })
         continue
       }
-      const enabledLink = liveLinks.find((l) => l.notifications_enabled !== false)
-      if (!enabledLink) {
+      // Only what the digest-enabled links can show; the button opens whichever
+      // of them shows the most of it.
+      const showing = liveLinks
+        .filter((l) => l.notifications_enabled !== false && l.scope !== 'register')
+        .map((link) => ({
+          link,
+          items: dueForClient.filter((i) => linkCoversSite(link, i.siteId ?? null)),
+        }))
+        .sort((a, b) => b.items.length - a.items.length)
+      items = dueForClient.filter((i) => showing.some((s) => s.items.includes(i)))
+      const enabledLink = showing[0]?.link
+      if (!enabledLink || items.length === 0) {
         result.clients.push({
           client: clientName,
           items: items.length,

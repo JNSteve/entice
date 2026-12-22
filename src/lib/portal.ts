@@ -110,6 +110,24 @@ export interface ClientLinkLike {
   expires_at: string | null
 }
 
+export interface ClientLinkSites {
+  scope?: string | null
+  site_id?: string | null
+  /** Null = every site the client has, including ones added later. */
+  site_ids?: string[] | null
+}
+
+/**
+ * Mirrors portal_link_covers() in the database, which is what actually keeps
+ * other sites out of the portal. Office code uses this to pick which link to
+ * email. Work with no site (null) only shows on an all-sites link.
+ */
+export function linkCoversSite(link: ClientLinkSites, siteId: string | null): boolean {
+  if (link.scope === 'register') return siteId !== null && link.site_id === siteId
+  if (!link.site_ids) return true
+  return siteId !== null && link.site_ids.includes(siteId)
+}
+
 /**
  * Mirrors portal_live_link()'s validity rule (revoked wins; expiry is a
  * strict instant compare) for office-side status display. The portal itself

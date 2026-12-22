@@ -2996,8 +2996,15 @@ export const propertyComplianceItemSchema = z
 
 export type PropertyComplianceItemInput = z.infer<typeof propertyComplianceItemSchema>
 
+/** Null = all sites. Required, so a missing choice never shares everything. */
+export const clientLinkSitesSchema = z
+  .array(z.uuid())
+  .min(1, 'Tick at least one site')
+  .nullable()
+
 export const clientLinkCreateSchema = z.object({
   client_id: z.uuid(),
+  site_ids: clientLinkSitesSchema,
   label: z.string().min(1, 'Label is required').max(200),
   expiresDays: z.coerce
     .number()

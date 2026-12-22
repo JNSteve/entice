@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { requireRole } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { buildSignoffDraft, type WorkRef } from '@/lib/signoff-build'
-import { isClientLinkActive } from '@/lib/portal'
+import { isClientLinkActive, linkCoversSite } from '@/lib/portal'
 import { notifyClientSignoffReleased } from '@/lib/notify'
 import { SIGNOFF_SECTIONS } from '@/lib/signoffs'
 
@@ -256,18 +256,20 @@ export async function releaseSignoff(id: string): Promise<Result> {
     }
   }
 
-  // The client must be able to see it: a live full-scope portal link.
+  // The client must be able to see it: a live full-scope portal link that
+  // shows this work's site.
   const { data: work } = signoff.job_id
-    ? await supabase.from('jobs').select('client_id').eq('id', signoff.job_id).single()
-    : await supabase.from('projects').select('client_id').eq('id', signoff.project_id!).single()
+    ? await supabase.from('jobs').select('client_id, site_id').eq('id', signoff.job_id).single()
+    : await supabase.from('projects').select('client_id, site_id').eq('id', signoff.project_id!).single()
   if (!work) return { error: 'Work not found' }
   const { data: links } = await supabase
     .from('client_links')
-    .select('revoked_at, expires_at, scope')
+    .select('revoked_at, expires_at, scope, site_ids')
     .eq('client_id', work.client_id)
   const hasLive = (links ?? []).some(
     (l) =>
       (l.scope ?? 'full') === 'full' &&
+      linkCoversSite({ site_ids: l.site_ids as string[] | null }, work.site_id as string | null) &&
       isClientLinkActive({
         revoked_at: l.revoked_at as string | null,
         expires_at: l.expires_at as string | null,
@@ -276,7 +278,7 @@ export async function releaseSignoff(id: string): Promise<Result> {
   if (!hasLive) {
     return {
       error:
-        'This client has no active portal link — create one on the client page (Portal card) first',
+        'This client has no active portal link that shows this site — create one, or change the sites on an existing link, on the client page (Portal card) first',
     }
   }
 

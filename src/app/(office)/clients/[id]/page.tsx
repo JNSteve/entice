@@ -69,7 +69,7 @@ export default async function ClientDetailPage({
     supabase.from('jobs').select('id, number, title, status, created_at, client_shared').eq('client_id', id).eq('archived', false).order('created_at', { ascending: false }).limit(10),
     supabase.from('projects').select('id, number, name, status, created_at, client_shared').eq('client_id', id).eq('archived', false).order('created_at', { ascending: false }).limit(10),
     supabase.from('invoices').select('id, number, status, created_at').eq('client_id', id).order('created_at', { ascending: false }).limit(10),
-    supabase.from('client_links').select('id, token, label, created_at, expires_at, revoked_at, show_financials, notifications_enabled').eq('client_id', id).order('created_at', { ascending: false }),
+    supabase.from('client_links').select('id, token, label, created_at, expires_at, revoked_at, show_financials, notifications_enabled, scope, site_id, site_ids').eq('client_id', id).order('created_at', { ascending: false }),
     supabase.from('settings').select('company_name').eq('id', 1).single(),
   ])
 
@@ -337,6 +337,7 @@ export default async function ClientDetailPage({
         clientId={client.id}
         clientName={client.name}
         links={(portalLinks ?? []) as ClientLinkRow[]}
+        sites={(sites ?? []).map((s) => ({ id: s.id as string, name: s.name as string }))}
         canManage={canEdit}
         unreadMessages={unreadMessages ?? 0}
         contacts={(contacts ?? []).map((c) => ({

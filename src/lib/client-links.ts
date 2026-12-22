@@ -4,7 +4,11 @@ import crypto from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { requireRole } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
-import { clientLinkCreateSchema, clientLinkInviteSchema } from '@/lib/zod'
+import {
+  clientLinkCreateSchema,
+  clientLinkInviteSchema,
+  clientLinkSitesSchema,
+} from '@/lib/zod'
 import { renderEmail, sendEmail } from '@/lib/email'
 import { isClientLinkActive } from '@/lib/portal'
 import { clientPortalUrl } from '@/lib/client-portal-url'
@@ -19,6 +23,18 @@ import { clientPortalUrl } from '@/lib/client-portal-url'
 export type CreateClientLinkResult =
   | { id: string; token: string; url: string; error?: never }
   | { error: string }
+
+/** Error text unless every chosen site belongs to the client. */
+async function checkSites(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  clientId: string,
+  siteIds: string[] | null
+): Promise<string | null> {
+  if (!siteIds) return null
+  const { data } = await supabase.from('sites').select('id').eq('client_id', clientId)
+  const own = new Set((data ?? []).map((s) => s.id as string))
+  return siteIds.every((id) => own.has(id)) ? null : 'One of those sites is not on this client'
+}
 
 /**
  * Issues a portal link for a client organisation. Returns the full public
@@ -39,6 +55,9 @@ export async function createClientLink(data: unknown): Promise<CreateClientLinkR
     : null
 
   const supabase = await createClient()
+  const siteError = await checkSites(supabase, parsed.data.client_id, parsed.data.site_ids)
+  if (siteError) return { error: siteError }
+
   const { data: row, error } = await supabase
     .from('client_links')
     .insert({
@@ -46,6 +65,7 @@ export async function createClientLink(data: unknown): Promise<CreateClientLinkR
       token,
       label: parsed.data.label,
       expires_at: expiresAt,
+      site_ids: parsed.data.site_ids,
       created_by: profile.id,
     })
     .select('id')
@@ -122,6 +142,39 @@ export async function revokeClientLink(
     .eq('id', id)
     .eq('client_id', clientId)
   if (error) return { error: error.message }
+
+  revalidatePath(`/clients/${clientId}`)
+  return {}
+}
+
+/**
+ * Changes which sites an issued link shows (null = all). Takes effect the next
+ * time the client loads a page; the address stays the same.
+ */
+export async function setClientLinkSites(
+  id: string,
+  clientId: string,
+  siteIds: string[] | null
+): Promise<{ error?: string }> {
+  await requireRole('admin', 'office')
+
+  const parsed = clientLinkSitesSchema.safeParse(siteIds)
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid data' }
+
+  const supabase = await createClient()
+  const siteError = await checkSites(supabase, clientId, parsed.data)
+  if (siteError) return { error: siteError }
+
+  const { data, error } = await supabase
+    .from('client_links')
+    .update({ site_ids: parsed.data })
+    .eq('id', id)
+    .eq('client_id', clientId)
+    .eq('scope', 'full')
+    .select('id')
+    .maybeSingle()
+  if (error) return { error: error.message }
+  if (!data) return { error: 'Link not found' }
 
   revalidatePath(`/clients/${clientId}`)
   return {}

@@ -29,6 +29,7 @@ export async function GET(
   const branding = (resolved ?? null) as {
     client_id: string
     client_name: string
+    site_ids?: string[] | null
   } | null
   if (!branding?.client_id) {
     return new NextResponse('Not found', { status: 404 })
@@ -47,7 +48,10 @@ export async function GET(
     return new NextResponse('Document temporarily unavailable', { status: 503 })
   }
 
+  // The service-role client bypasses the portal functions, so the link's site
+  // choice has to be applied here.
   return buildComplianceReportResponse(admin, branding.client_id, {
+    siteIds: branding.site_ids ?? null,
     watermark: `Issued to ${branding.client_name} via the client portal — ${fmtDate(todayAU())}`,
   })
 }

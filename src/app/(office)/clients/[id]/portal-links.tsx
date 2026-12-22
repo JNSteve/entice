@@ -36,8 +36,16 @@ import {
   sendClientLinkInvite,
   setClientLinkFinancials,
   setClientLinkNotifications,
+  setClientLinkSites,
 } from '@/lib/client-links'
 import { clientPortalUrl } from '@/lib/client-portal-url'
+import {
+  chosenSiteIds,
+  NO_SITE_CHOICE,
+  SiteChoice,
+  type SiteChoiceValue,
+  type SiteOption,
+} from './site-choice'
 
 export interface ClientLinkRow {
   id: string
@@ -48,6 +56,11 @@ export interface ClientLinkRow {
   revoked_at: string | null
   show_financials: boolean
   notifications_enabled: boolean
+  scope: string
+  /** Register links only: the one site the poster is for. */
+  site_id: string | null
+  /** Null = all of the client's sites. */
+  site_ids: string[] | null
 }
 
 export interface ClientContactOption {
@@ -187,32 +200,92 @@ function InvitePanel({
   )
 }
 
+function sitesLabel(link: ClientLinkRow, sites: SiteOption[]): string {
+  const ids = link.scope === 'register' ? [link.site_id] : link.site_ids
+  if (!ids) return 'All sites'
+  const names = sites.filter((s) => ids.includes(s.id)).map((s) => s.name)
+  return names.length > 0 ? names.join(', ') : 'No current sites'
+}
+
+/** Change which sites an issued link shows, without sending a new address. */
+function EditSitesForm({
+  link,
+  clientId,
+  sites,
+  onDone,
+}: {
+  link: ClientLinkRow
+  clientId: string
+  sites: SiteOption[]
+  onDone: () => void
+}) {
+  const [pending, startTransition] = useTransition()
+  const [choice, setChoice] = useState<SiteChoiceValue>({
+    mode: link.site_ids ? 'some' : 'all',
+    // Drop sites that have since been deleted or moved to another client.
+    siteIds: (link.site_ids ?? []).filter((id) => sites.some((s) => s.id === id)),
+  })
+  const siteIds = chosenSiteIds(choice)
+
+  function save(e: React.FormEvent) {
+    e.preventDefault()
+    if (siteIds === undefined) return
+    startTransition(async () => {
+      const result = await setClientLinkSites(link.id, clientId, siteIds)
+      if (result.error) {
+        toast.error(result.error)
+        return
+      }
+      toast.success('Sites updated on this link')
+      onDone()
+    })
+  }
+
+  return (
+    <form onSubmit={save} className="flex flex-col gap-4">
+      <SiteChoice sites={sites} value={choice} onChange={setChoice} />
+      <DialogFooter>
+        <Button type="submit" disabled={pending || siteIds === undefined}>
+          {pending ? 'Saving…' : 'Save sites'}
+        </Button>
+      </DialogFooter>
+    </form>
+  )
+}
+
 function IssueLinkDialog({
   clientId,
   clientName,
   companyName,
   contacts,
+  sites,
   defaultLabel,
 }: {
   clientId: string
   clientName: string
   companyName: string
   contacts: ClientContactOption[]
+  sites: SiteOption[]
   defaultLabel: string
 }) {
   const [open, setOpen] = useState(false)
   const [pending, startTransition] = useTransition()
   const [label, setLabel] = useState(defaultLabel)
   const [expiresDays, setExpiresDays] = useState('')
+  const [choice, setChoice] = useState<SiteChoiceValue>(NO_SITE_CHOICE)
+  // With one site (or none) there is nothing to choose between.
+  const siteIds = sites.length > 1 ? chosenSiteIds(choice) : null
   const [issued, setIssued] = useState<{ id: string; url: string } | null>(null)
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (siteIds === undefined) return
     startTransition(async () => {
       const result = await createClientLink({
         client_id: clientId,
         label,
         expiresDays: expiresDays === '' ? null : Number(expiresDays),
+        site_ids: siteIds,
       })
       if ('error' in result && result.error) {
         toast.error(result.error)
@@ -230,6 +303,7 @@ function IssueLinkDialog({
     setIssued(null)
     setLabel(defaultLabel)
     setExpiresDays('')
+    setChoice(NO_SITE_CHOICE)
   }
 
   return (
@@ -247,8 +321,14 @@ function IssueLinkDialog({
             <div className="flex flex-col gap-4">
               <p className="text-sm text-muted-foreground">
                 Link issued and copied. Anyone with this URL can view the
-                client&apos;s quotes, works, photos and property records — treat it
-                like a password.
+                quotes, works, photos and property records for{' '}
+                {siteIds
+                  ? sites
+                      .filter((s) => siteIds.includes(s.id))
+                      .map((s) => s.name)
+                      .join(', ')
+                  : 'all of this client’s sites'}{' '}
+                — treat it like a password.
               </p>
               <div className="flex items-center gap-2">
                 <Input readOnly value={issued.url} className="font-mono text-xs" />
@@ -289,6 +369,9 @@ function IssueLinkDialog({
                   required
                 />
               </div>
+              {sites.length > 1 && (
+                <SiteChoice sites={sites} value={choice} onChange={setChoice} />
+              )}
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="cl-expiry">Expires after (days, optional)</Label>
                 <Input
@@ -303,7 +386,7 @@ function IssueLinkDialog({
                 />
               </div>
               <DialogFooter>
-                <Button type="submit" disabled={pending}>
+                <Button type="submit" disabled={pending || siteIds === undefined}>
                   {pending ? 'Issuing…' : 'Issue link'}
                 </Button>
               </DialogFooter>
@@ -320,6 +403,7 @@ export function PortalLinks({
   clientName,
   companyName,
   contacts,
+  sites,
   links,
   canManage,
   unreadMessages = 0,
@@ -330,6 +414,8 @@ export function PortalLinks({
   companyName: string
   /** Client contacts (the invite picks one with an email). */
   contacts: ClientContactOption[]
+  /** The client's sites, for choosing what each link shows. */
+  sites: SiteOption[]
   links: ClientLinkRow[]
   canManage: boolean
   /** Unread client portal messages across this client's properties. */
@@ -338,6 +424,7 @@ export function PortalLinks({
   const [pending, startTransition] = useTransition()
   const [revokingId, setRevokingId] = useState<string | null>(null)
   const [inviteLink, setInviteLink] = useState<ClientLinkRow | null>(null)
+  const [sitesLink, setSitesLink] = useState<ClientLinkRow | null>(null)
 
   function handleRevoke(link: ClientLinkRow) {
     if (
@@ -401,6 +488,7 @@ export function PortalLinks({
             clientName={clientName}
             companyName={companyName}
             contacts={contacts}
+            sites={sites}
             defaultLabel={clientName}
           />
         )}
@@ -418,6 +506,7 @@ export function PortalLinks({
             <TableHeader>
               <TableRow>
                 <TableHead>Label</TableHead>
+                <TableHead>Sites</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Issued</TableHead>
                 <TableHead>Expires</TableHead>
@@ -433,6 +522,26 @@ export function PortalLinks({
                 return (
                   <TableRow key={link.id}>
                     <TableCell className="font-medium">{link.label ?? '—'}</TableCell>
+                    <TableCell>
+                      <div className="flex max-w-56 flex-col items-start gap-0.5 whitespace-normal">
+                        <span className="text-muted-foreground">{sitesLabel(link, sites)}</span>
+                        {canManage &&
+                          state === 'active' &&
+                          link.scope !== 'register' &&
+                          (sites.length > 1 || link.site_ids) && (
+                            <Button
+                              type="button"
+                              variant="link"
+                              size="sm"
+                              className="h-auto p-0 text-xs"
+                              onClick={() => setSitesLink(link)}
+                              aria-label={`Change sites on ${link.label ?? 'this link'}`}
+                            >
+                              Change
+                            </Button>
+                          )}
+                      </div>
+                    </TableCell>
                     <TableCell>
                       <Badge variant="outline" className={badge.className}>
                         {badge.label}
@@ -532,6 +641,22 @@ export function PortalLinks({
               url={clientPortalUrl(inviteLink.token)}
               contacts={contacts}
               onDone={() => setInviteLink(null)}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!sitesLink} onOpenChange={(o) => !o && setSitesLink(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Change sites</DialogTitle>
+          </DialogHeader>
+          {sitesLink && (
+            <EditSitesForm
+              link={sitesLink}
+              clientId={clientId}
+              sites={sites}
+              onDone={() => setSitesLink(null)}
             />
           )}
         </DialogContent>
