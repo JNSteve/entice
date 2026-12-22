@@ -37,11 +37,12 @@ import {
   PROPERTY_COMPLIANCE_KIND_LABELS,
   type PropertyComplianceKind,
 } from '@/lib/portal'
+import { clientPortalUrl } from '@/lib/client-portal-url'
 import type { WorkSyncEvent } from '@/lib/request-sync'
 import { fmtDate } from '@/lib/format'
 import { dateAU, todayAU } from '@/lib/tz'
 
-/** Public origin for portal/office links in emails; null → buttons omitted. */
+/** Origin for office links in emails; null → buttons omitted. */
 function appBaseUrl(): string | null {
   const url = process.env.NEXT_PUBLIC_APP_URL?.trim()
   if (!url) return null
@@ -336,11 +337,9 @@ export async function notifyClientRequestStatus(input: {
     const statusLabel =
       REQUEST_STATUS_LABELS[input.status as RequestStatus] ?? input.status
     const link = pickLiveLink((links ?? []) as LinkRow[], request.client_link_id)
-    const base = appBaseUrl()
-    const portalUrl =
-      base && link
-        ? `${base}/portal/${link.token}/sites/${request.site_id}?tab=requests`
-        : null
+    const portalUrl = link
+      ? clientPortalUrl(link.token, `/sites/${request.site_id}?tab=requests`)
+      : null
 
     await sendEmail({
       to: primaryContactEmail((contacts ?? []) as ContactRow[]),
@@ -408,10 +407,9 @@ export async function notifyClientInvoiceSent(input: {
       (l) => isClientLinkActive(l) && l.show_financials
     )
     const link = liveLinks[0] ?? null
-    const base = appBaseUrl()
     const portalUrl =
-      base && link && jobRel?.site_id
-        ? `${base}/portal/${link.token}/sites/${jobRel.site_id}?tab=billing`
+      link && jobRel?.site_id
+        ? clientPortalUrl(link.token, `/sites/${jobRel.site_id}?tab=billing`)
         : null
 
     await sendEmail({
@@ -465,9 +463,9 @@ export async function notifyClientQuoteSent(input: { quoteId: string }): Promise
     ])
 
     const link = pickLiveLink((links ?? []) as LinkRow[])
-    const base = appBaseUrl()
-    const portalUrl =
-      base && link ? `${base}/portal/${link.token}/approvals/quote/${quote.id}` : null
+    const portalUrl = link
+      ? clientPortalUrl(link.token, `/approvals/quote/${quote.id}`)
+      : null
     const company = settings?.company_name ?? 'Entice'
 
     await sendEmail({
@@ -526,8 +524,7 @@ export async function notifyClientSignoffReleased(input: { signoffId: string }):
     ])
 
     const link = pickLiveLink((links ?? []) as LinkRow[])
-    const base = appBaseUrl()
-    const portalUrl = base && link ? `${base}/portal/${link.token}/signoffs/${signoff.id}` : null
+    const portalUrl = link ? clientPortalUrl(link.token, `/signoffs/${signoff.id}`) : null
     const company = settings?.company_name ?? 'Entice'
     const day = fmtDate(signoff.date as string)
     const revised = Number(signoff.version) > 1
@@ -644,11 +641,9 @@ export async function notifyClientMessageReply(input: {
     if (!client) return
 
     const link = pickLiveLink((links ?? []) as LinkRow[])
-    const base = appBaseUrl()
-    const portalUrl =
-      base && link
-        ? `${base}/portal/${link.token}/sites/${input.siteId}?tab=messages`
-        : null
+    const portalUrl = link
+      ? clientPortalUrl(link.token, `/sites/${input.siteId}?tab=messages`)
+      : null
     const companyName = settings?.company_name ?? 'Entice'
 
     await sendEmail({
@@ -904,12 +899,10 @@ export async function runDailyDigests(admin: SupabaseClient): Promise<DigestRunR
           heading: 'Property compliance needs attention',
           intro: `Across your properties, ${items.length} compliance ${items.length === 1 ? 'item' : 'items'} ${items.length === 1 ? 'is' : 'are'} due within 30 days or overdue.`,
           listItems: lines,
-          cta: base
-            ? {
-                label: 'Review & request re-inspections',
-                url: `${base}/portal/${enabledLink.token}`,
-              }
-            : null,
+          cta: {
+            label: 'Review & request re-inspections',
+            url: clientPortalUrl(enabledLink.token),
+          },
           footnote:
             'Tap "Request re-inspection" on any due item in your portal to book its renewal in one step. You receive this daily summary while compliance reminders are enabled on your portal link — ask us to turn it off any time.',
         }),

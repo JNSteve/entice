@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server'
 import { clientLinkCreateSchema, clientLinkInviteSchema } from '@/lib/zod'
 import { renderEmail, sendEmail } from '@/lib/email'
 import { isClientLinkActive } from '@/lib/portal'
+import { clientPortalUrl } from '@/lib/client-portal-url'
 
 /**
  * Staff-side management of client portal links (client_links table), cloned
@@ -18,19 +19,6 @@ import { isClientLinkActive } from '@/lib/portal'
 export type CreateClientLinkResult =
   | { id: string; token: string; url: string; error?: never }
   | { error: string }
-
-/** Origin must be a plain http(s) origin — anything odd falls back to env. */
-function safeOrigin(origin: string | null): string {
-  const fallback = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-  if (!origin) return fallback
-  try {
-    const url = new URL(origin)
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return fallback
-    return url.origin
-  } catch {
-    return fallback
-  }
-}
 
 /**
  * Issues a portal link for a client organisation. Returns the full public
@@ -68,7 +56,7 @@ export async function createClientLink(data: unknown): Promise<CreateClientLinkR
   return {
     id: row.id as string,
     token,
-    url: `${safeOrigin(parsed.data.origin)}/portal/${token}`,
+    url: clientPortalUrl(token),
   }
 }
 
@@ -234,7 +222,7 @@ export async function sendClientLinkInvite(
 
   const company = settings?.company_name ?? 'Entice'
   const clientName = client?.name ?? 'your organisation'
-  const url = `${safeOrigin(parsed.data.origin ?? null)}/portal/${link.token}`
+  const url = clientPortalUrl(link.token as string)
 
   const result = await sendEmail({
     to,

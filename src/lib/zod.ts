@@ -3006,11 +3006,6 @@ export const clientLinkCreateSchema = z.object({
     .max(3650)
     .nullish()
     .transform((v) => v ?? null),
-  /** window.location.origin from the caller; env/localhost fallback. */
-  origin: z
-    .string()
-    .nullish()
-    .transform((v) => v ?? null),
 })
 
 export type ClientLinkCreateInput = z.infer<typeof clientLinkCreateSchema>
@@ -3020,7 +3015,6 @@ export const clientLinkInviteSchema = z.object({
   client_id: z.uuid(),
   contact_id: z.uuid('Pick a contact'),
   note: z.string().max(1000).nullish(),
-  origin: z.string().nullish(),
 })
 export type ClientLinkInviteInput = z.infer<typeof clientLinkInviteSchema>
 

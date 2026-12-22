@@ -37,6 +37,7 @@ import {
   setClientLinkFinancials,
   setClientLinkNotifications,
 } from '@/lib/client-links'
+import { clientPortalUrl } from '@/lib/client-portal-url'
 
 export interface ClientLinkRow {
   id: string
@@ -53,10 +54,6 @@ export interface ClientContactOption {
   id: string
   name: string
   email: string | null
-}
-
-function portalUrl(token: string): string {
-  return `${window.location.origin}/portal/${token}`
 }
 
 function copyUrl(url: string) {
@@ -126,7 +123,6 @@ function InvitePanel({
         client_id: clientId,
         contact_id: contactId,
         note: note || null,
-        origin: window.location.origin,
       })
       if ('error' in result) {
         toast.error(result.error)
@@ -217,7 +213,6 @@ function IssueLinkDialog({
         client_id: clientId,
         label,
         expiresDays: expiresDays === '' ? null : Number(expiresDays),
-        origin: window.location.origin,
       })
       if ('error' in result && result.error) {
         toast.error(result.error)
@@ -495,7 +490,7 @@ export function PortalLinks({
                             type="button"
                             variant="ghost"
                             size="icon-sm"
-                            onClick={() => copyUrl(portalUrl(link.token))}
+                            onClick={() => copyUrl(clientPortalUrl(link.token))}
                             aria-label={`Copy portal link ${link.label ?? ''}`}
                           >
                             <CopyIcon />
@@ -534,7 +529,7 @@ export function PortalLinks({
               clientId={clientId}
               clientName={clientName}
               companyName={companyName}
-              url={portalUrl(inviteLink.token)}
+              url={clientPortalUrl(inviteLink.token)}
               contacts={contacts}
               onDone={() => setInviteLink(null)}
             />

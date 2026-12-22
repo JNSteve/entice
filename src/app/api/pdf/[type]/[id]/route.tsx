@@ -14,6 +14,7 @@ import { buildInvoicePdfResponse } from '@/pdf/build-invoice-pdf'
 import { buildSignoffPdfResponse } from '@/pdf/build-signoff-pdf'
 import { buildSwmsPdfResponse } from '@/pdf/build-swms-pdf'
 import { ensureRegisterLink } from '@/lib/client-links'
+import { clientPortalUrl } from '@/lib/client-portal-url'
 import { buildHandoverPdfResponse } from '@/pdf/build-handover-pdf'
 import { PoPdf } from '@/pdf/PoPdf'
 import { ClaimPdf, type ClaimPdfLine } from '@/pdf/ClaimPdf'
@@ -318,7 +319,7 @@ async function dispatch(
       // [id] = site id → "Asbestos register — scan to view" wall poster,
       // pointing at the site's compliance-only register portal link
       // (create-or-reuse). Admin/office (money default).
-      return portalRegisterPosterPdf(id, request)
+      return portalRegisterPosterPdf(id)
     default:
       return new Response('Not found', { status: 404 })
   }
@@ -1338,10 +1339,7 @@ async function auditPdf(id: string): Promise<Response> {
  * the shared poster shell. The register must be readily accessible at the
  * workplace — this makes the portal that accessible copy.
  */
-async function portalRegisterPosterPdf(
-  siteId: string,
-  request: Request
-): Promise<Response> {
+async function portalRegisterPosterPdf(siteId: string): Promise<Response> {
   const supabase = await createClient()
 
   const [{ data: site }, { data: settings }, link] = await Promise.all([
@@ -1364,8 +1362,7 @@ async function portalRegisterPosterPdf(
     })
   }
 
-  const origin = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin
-  const url = `${origin.replace(/\/$/, '')}/portal/${link.token}`
+  const url = clientPortalUrl(link.token)
   const qrDataUrl = await QRCode.toDataURL(url, { width: 600, margin: 1 })
 
   const clientRel = site.clients as unknown as { name: string } | null
